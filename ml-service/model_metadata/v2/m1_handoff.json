@@ -1,0 +1,60 @@
+{
+  "handoff_schema_version": "2",
+  "selected_artifact": "D:\\SIH_AIML\\ml-service\\model_artifacts\\baseline-v2.joblib",
+  "selected_model_version": "baseline-logistic-v2",
+  "metadata": "D:\\SIH_AIML\\ml-service\\model_metadata\\v2\\baseline.json",
+  "manifest": "D:\\SIH_AIML\\M1_dataset\\ml_manifest_split.csv",
+  "fit_split": "train",
+  "evaluation_split": "validation",
+  "threshold_selection_split": "validation",
+  "threshold": 0.5396616505249373,
+  "speaker_independent": false,
+  "asvspoof_used": false,
+  "preprocessing_contract_rate_match": true,
+  "preprocessing_features_version": "summary-v2",
+  "preprocessing_note": "Shared decode, mono, exact 16 kHz resample, normalization, and feature path is used for training and /predict.",
+  "v1_metrics": {
+    "count": 446,
+    "accuracy": 0.5829596412556054,
+    "precision": 0.5190311418685121,
+    "recall": 0.7614213197969543,
+    "f1": 0.617283950617284,
+    "roc_auc": 0.6979389639777384,
+    "balanced_accuracy": 0.6015941940350233,
+    "fpr": 0.5582329317269076,
+    "fnr": 0.23857868020304568,
+    "confusion_matrix": [
+      [
+        110,
+        139
+      ],
+      [
+        47,
+        150
+      ]
+    ]
+  },
+  "v2_metrics": {
+    "count": 446,
+    "accuracy": 0.8632286995515696,
+    "precision": 0.9358974358974359,
+    "recall": 0.7411167512690355,
+    "f1": 0.8271954674220964,
+    "roc_auc": 0.8786210833180438,
+    "balanced_accuracy": 0.8504780543493772,
+    "fpr": 0.040160642570281124,
+    "fnr": 0.25888324873096447,
+    "confusion_matrix": [
+      [
+        239,
+        10
+      ],
+      [
+        51,
+        146
+      ]
+    ]
+  },
+  "service_checks_passed": true,
+  "wav2vec2_fine_tuned": false
+}

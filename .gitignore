@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Datasets / large audio
+*.wav
+*.flac
+*.mp3
+*.tar
+*.tar.gz
+
+# Local dataset/data directories
+ml-service/data/
+M1_dataset/English/
+M1_dataset/Hindi/
+M1_dataset/Tamil/
+
+# Local artifacts/cache
+ml-service/artifacts/
+
+# Environment/secrets
+.env
+.env.*
+*.key
+*.pem

@@ -27,3 +27,6 @@ ml-service/model_artifacts/baseline-v1.joblib
 .env.*
 *.key
 *.pem
+# Frontend build/dependencies
+node_modules/
+dist/

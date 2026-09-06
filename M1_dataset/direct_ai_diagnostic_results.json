@@ -1,0 +1,91 @@
+{
+  "artifact_verification": {
+    "artifact_path": "d:\\SIH_AIML\\ml-service\\model_artifacts\\baseline-v2.joblib",
+    "artifact_exists": true,
+    "expected_sha256": "D3B687E45B3DC952B75FD3F564DC48E8F540E0278FD40889D46C188959799B38",
+    "actual_sha256": "D3B687E45B3DC952B75FD3F564DC48E8F540E0278FD40889D46C188959799B38",
+    "sha256_match": true,
+    "model_version": "baseline-logistic-v2",
+    "model_version_match": true,
+    "threshold": 0.5396616505249373,
+    "threshold_match": true,
+    "label_mapping": {
+      "REAL": 0,
+      "AI_GENERATED": 1
+    },
+    "model_classes": [
+      0,
+      1
+    ],
+    "inference_label_mapping_verified": true
+  },
+  "preprocessing_verification": {
+    "training_and_inference_match": true,
+    "pipeline": [
+      "mono",
+      "16kHz_resample",
+      "normalization",
+      "summary-v2",
+      "mean,rms,crossings,peak"
+    ],
+    "sample_file": "d:\\SIH_AIML\\M1_dataset\\English\\REAL\\English_REAL_000001.wav"
+  },
+  "direct_ai_fixture_status": {
+    "requested_names": [
+      "OpenAI alloy_0.wav",
+      "OpenAI alloy_13.wav",
+      "xTTS 1963_0.wav",
+      "VoiceBox 0.wav",
+      "VALLE 1089-134686-0008.valle_.wav"
+    ],
+    "missing_ai_files": [
+      "OpenAI alloy_0.wav",
+      "OpenAI alloy_13.wav",
+      "xTTS 1963_0.wav",
+      "VoiceBox 0.wav",
+      "VALLE 1089-134686-0008.valle_.wav"
+    ],
+    "matched_files": []
+  },
+  "real_predictions": [
+    {
+      "file": "d:\\SIH_AIML\\M1_dataset\\English\\REAL\\English_REAL_000001.wav",
+      "synthetic_probability": 0.2587439855604778,
+      "label": 0,
+      "confidence": 0.7412560144395222,
+      "model_version": "baseline-logistic-v2",
+      "features_version": "summary-v2",
+      "latency_ms": 194.241,
+      "quality_flag": "model",
+      "status_code": 200
+    },
+    {
+      "file": "d:\\SIH_AIML\\M1_dataset\\English\\REAL\\English_REAL_000002.wav",
+      "synthetic_probability": 0.30160487039141454,
+      "label": 0,
+      "confidence": 0.6983951296085855,
+      "model_version": "baseline-logistic-v2",
+      "features_version": "summary-v2",
+      "latency_ms": 297.584,
+      "quality_flag": "model",
+      "status_code": 200
+    },
+    {
+      "file": "d:\\SIH_AIML\\M1_dataset\\English\\REAL\\English_REAL_000003.wav",
+      "synthetic_probability": 0.24477389012342485,
+      "label": 0,
+      "confidence": 0.7552261098765751,
+      "model_version": "baseline-logistic-v2",
+      "features_version": "summary-v2",
+      "latency_ms": 273.465,
+      "quality_flag": "model",
+      "status_code": 200
+    }
+  ],
+  "ai_predictions": [],
+  "conclusion": {
+    "code": "D",
+    "text": "Still unresolved: the exact AI fixtures reported by M2 are missing from the local repository, so the direct AI challenge cannot be confirmed honestly.",
+    "reason": "The frozen model artifact, label mapping, and preprocessing pipeline are verified. The unresolved issue is that the exact M2 AI fixture set is not present in the local repository snapshot."
+  }
+}

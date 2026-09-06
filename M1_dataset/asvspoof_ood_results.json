@@ -1,0 +1,73 @@
+{
+  "dataset": "ASVspoof 2021 DF OOD probe",
+  "model_artifact": "D:\\SIH_AIML\\ml-service\\model_artifacts\\baseline-v2.joblib",
+  "threshold": 0.5396616505249373,
+  "files_considered": 200,
+  "successful_scores": 113,
+  "decode_failures": 87,
+  "predicted_real": 113,
+  "predicted_ai": 0,
+  "ground_truth_labels_available": false,
+  "ground_truth_missing_reason": "The local ASVspoof archive contains only trial IDs and no bonafide/spoof label file or attack metadata bundle.",
+  "probability_summary": {
+    "min": 0.03837342715097461,
+    "max": 0.4972673161727135,
+    "mean": 0.0995330377193309,
+    "median": 0.08862545606660976,
+    "p05": 0.04753077547928394,
+    "p95": 0.18498213103287584
+  },
+  "audio_duration_seconds_summary": {
+    "min": 0.645,
+    "max": 7.66,
+    "mean": 2.959709623893805,
+    "median": 2.752
+  },
+  "inference_latency_ms_summary": {
+    "min": 9.087299999919196,
+    "max": 79.89919999999984,
+    "mean": 34.61296106186927,
+    "median": 33.10879999935423,
+    "p95": 54.751300000134506
+  },
+  "metrics_unavailable": [
+    "REAL/bonafide_count",
+    "AI/spoof_count",
+    "accuracy",
+    "precision",
+    "recall",
+    "F1",
+    "ROC-AUC",
+    "balanced_accuracy",
+    "FPR",
+    "FNR",
+    "confusion_matrix",
+    "per_attack_metrics"
+  ],
+  "preprocessing_failures_examples": [
+    {
+      "path": "D:\\SIH_AIML\\ASVspoof2021_DF_eval\\flac\\DF_E_2000011.flac",
+      "error": "Error : unknown error in flac decoder."
+    },
+    {
+      "path": "D:\\SIH_AIML\\ASVspoof2021_DF_eval\\flac\\DF_E_2000013.flac",
+      "error": "Error : unknown error in flac decoder."
+    },
+    {
+      "path": "D:\\SIH_AIML\\ASVspoof2021_DF_eval\\flac\\DF_E_2000026.flac",
+      "error": "Error : unknown error in flac decoder."
+    },
+    {
+      "path": "D:\\SIH_AIML\\ASVspoof2021_DF_eval\\flac\\DF_E_2000027.flac",
+      "error": "Error : unknown error in flac decoder."
+    },
+    {
+      "path": "D:\\SIH_AIML\\ASVspoof2021_DF_eval\\flac\\DF_E_2000032.flac",
+      "error": "Error : flac decoder lost sync."
+    }
+  ],
+  "notes": [
+    "This is a probability-only OOD probe using a subset of the local ASVspoof FLAC files.",
+    "The archive does not include a label key, so no valid ASVspoof ground-truth metrics can be calculated."
+  ]
+}

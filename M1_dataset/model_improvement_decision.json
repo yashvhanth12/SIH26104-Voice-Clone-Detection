@@ -1,0 +1,145 @@
+{
+  "decision": "B",
+  "decision_text": "Do not proceed yet; collect/resolve the specified evidence first.",
+  "frozen_reference": {
+    "artifact": "ml-service/model_artifacts/baseline-v2.joblib",
+    "threshold": 0.5396616505249373,
+    "preprocessing": "summary-v2",
+    "validation_split": "untouched validation split",
+    "api_contract": "existing M1 /predict API contract remains unchanged"
+  },
+  "baseline_v2_summary": {
+    "accuracy": 0.8632,
+    "precision": 0.9359,
+    "recall": 0.7411,
+    "f1": 0.8272,
+    "roc_auc": 0.8786,
+    "fpr": 0.0402,
+    "fnr": 0.2589,
+    "confusion_matrix": [[239, 10], [51, 146]],
+    "notes": [
+      "Strong overall performance on the untouched validation split",
+      "Hindi false negatives remain the main weakness",
+      "Tamil false positives remain a secondary weakness",
+      "The model is not yet considered sufficient evidence for a blind improvement experiment"
+    ]
+  },
+  "error_analysis_summary": {
+    "language_issue_pattern": {
+      "hindi_false_negatives": {
+        "count": 16,
+        "total": 68,
+        "fnr": 0.6154,
+        "description": "Hindi AI-generated samples are regularly missed"
+      },
+      "tamil_false_positives": {
+        "count": 10,
+        "total": 187,
+        "fpr": 0.0952,
+        "description": "Tamil genuine samples are sometimes over-predicted as AI"
+      },
+      "english_false_negatives": {
+        "count": 26,
+        "total": 191,
+        "fnr": 0.2921,
+        "description": "English AI-generated samples are also a visible weakness"
+      }
+    },
+    "probability_separation": {
+      "true_positive_median_probability": 0.8297,
+      "true_negative_median_probability": 0.3057,
+      "false_negative_median_probability": 0.3883,
+      "false_positive_median_probability": 0.7384,
+      "description": "Incorrect predictions are structured and partially near the decision boundary, but they are not random"
+    }
+  },
+  "feature_evidence_status": {
+    "feature_investigation_report_present": false,
+    "feature_investigation_results_present": false,
+    "description": "Feature-level evidence is incomplete because the feature investigation artifacts are missing in the current workspace"
+  },
+  "ood_evidence_status": {
+    "asvspoof_ood_evaluation_status": "blocked",
+    "reason": "Official ASVspoof label/key metadata is missing locally; OOD robustness claims cannot be made honestly",
+    "impact": "The improvement decision cannot rely on external robustness evidence"
+  },
+  "candidate_strategies": [
+    {
+      "name": "class-weighted or cost-sensitive logistic regression",
+      "expected_benefit": "Potential moderate improvement in Hindi recall and class-boundary calibration",
+      "expected_risk": "May trade improvement in one class for degradation in another",
+      "computational_cost": "low",
+      "data_requirements": "existing train split only",
+      "requires_changing_preprocessing": false,
+      "requires_changing_api": false,
+      "requires_additional_labeled_data": false,
+      "fair_evaluation_possible": true,
+      "notes": "Reasonable only if no validation leakage occurs and thresholding stays train-only"
+    },
+    {
+      "name": "language-aware calibration on train-only data",
+      "expected_benefit": "May reduce language-specific mismatch by adjusting decision thresholds per language",
+      "expected_risk": "Higher risk of overfitting language-specific behavior and using a non-generalized rule",
+      "computational_cost": "low",
+      "data_requirements": "existing train split and language labels",
+      "requires_changing_preprocessing": false,
+      "requires_changing_api": false,
+      "requires_additional_labeled_data": false,
+      "fair_evaluation_possible": true,
+      "notes": "Only acceptable if the calibration is derived from train-only data, not from the validation set"
+    },
+    {
+      "name": "small feature-engineering updates over summary-v2",
+      "expected_benefit": "Might improve separation if current summary features are insufficient",
+      "expected_risk": "Could add noise or reduce model interpretability while changing behavior silently",
+      "computational_cost": "low-to-moderate",
+      "data_requirements": "existing train split only",
+      "requires_changing_preprocessing": "possibly",
+      "requires_changing_api": false,
+      "requires_additional_labeled_data": false,
+      "fair_evaluation_possible": true,
+      "notes": "Only appropriate if the feature pipeline remains production-compatible and the same validation rules are followed"
+    },
+    {
+      "name": "alternative shallow model on the same summary-v2 feature vector",
+      "expected_benefit": "Potentially better separation on difficult samples without retraining a large encoder",
+      "expected_risk": "Model stability and calibration may vary; not guaranteed to generalize",
+      "computational_cost": "low-to-moderate",
+      "data_requirements": "existing train split only",
+      "requires_changing_preprocessing": false,
+      "requires_changing_api": false,
+      "requires_additional_labeled_data": false,
+      "fair_evaluation_possible": true,
+      "notes": "This is a realistic CPU-only comparison candidate if a strict validation protocol is enforced"
+    },
+    {
+      "name": "large pretrained encoder (Wav2Vec2)",
+      "expected_benefit": "Potentially higher raw performance on difficult audio patterns",
+      "expected_risk": "High operational cost, CPU mismatch, resource burden, and likely requirement for additional labeled data or high-end compute",
+      "computational_cost": "very_high",
+      "data_requirements": "likely additional labeled data and stronger compute",
+      "requires_changing_preprocessing": true,
+      "requires_changing_api": "possibly",
+      "requires_additional_labeled_data": "likely",
+      "fair_evaluation_possible": false,
+      "notes": "Not appropriate as the next step under the current constraints and explicit instructions"
+    }
+  ],
+  "evidence_gaps": [
+    "Feature investigation report and results are missing, so the root cause of Hindi false negatives and Tamil false positives is not yet explained",
+    "ASVspoof OOD labels are missing, so external robustness cannot be measured",
+    "The validation split is already used for threshold selection, so an improvement experiment without an additional train-only tuning protocol can leak information",
+    "The project still needs to clarify whether the objective is overall balanced performance, Hindi recall, or Tamil false-positive reduction"
+  ],
+  "conclusion": {
+    "decision_code": "B",
+    "decision_text": "Do not proceed yet; collect/resolve the specified evidence first.",
+    "rationale": [
+      "The current baseline-v2 is already a strong frozen production candidate on the untouched validation split.",
+      "The remaining weaknesses are structured and actionable, but they are not yet explained by complete feature-level evidence.",
+      "ASVspoof OOD evaluation is blocked by missing official label and key metadata.",
+      "A new improvement experiment would risk validation leakage without a strict nested train-only tuning procedure.",
+      "The project should resolve the missing evidence before starting any controlled model-improvement experiment."
+    ]
+  }
+}

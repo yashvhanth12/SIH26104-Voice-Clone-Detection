@@ -1,0 +1,133 @@
+{
+  "model_name": "baseline-logistic-v2",
+  "model_version": "baseline-logistic-v2",
+  "artifact": "D:\\SIH_AIML\\ml-service\\model_artifacts\\baseline-v2.joblib",
+  "artifact_sha256": "d3b687e45b3dc952b75fd3f564dc48e8f540e0278fd40889d46c188959799b38",
+  "preprocessing_version": "summary-v2",
+  "threshold": 0.5396616505249373,
+  "endpoints": {
+    "health": {
+      "method": "GET",
+      "path": "/health",
+      "returns": {
+        "status": "ok",
+        "model_configured": true,
+        "model_loaded": true,
+        "model_version": "baseline-logistic-v2",
+        "cpu_only": true
+      },
+      "notes": [
+        "Before the first successful prediction, model_loaded may be false and model_version may remain mock-v1 until lazy loading completes."
+      ]
+    },
+    "predict": {
+      "method": "POST",
+      "path": "/predict",
+      "request_schema": {
+        "waveform": "list[float]",
+        "sample_rate": "int",
+        "chunk_id": "str",
+        "language": "English | Hindi | Tamil"
+      },
+      "response_schema": {
+        "chunk_id": "str",
+        "synthetic_probability": "float (0..1)",
+        "label": "0 = REAL, 1 = AI_GENERATED",
+        "confidence": "float (0..1)",
+        "quality_flag": "model | model_unavailable | low_quality_input | invalid_input",
+        "language": "English | Hindi | Tamil",
+        "model_version": "str",
+        "features_version": "str"
+      },
+      "http_statuses": {
+        "200": "success",
+        "422": "invalid request schema or invalid values",
+        "503": "model missing, unreadable, or inference failure"
+      }
+    }
+  },
+  "request_schema": {
+    "waveform": {
+      "type": "list[float]",
+      "required": true,
+      "min_items": 1,
+      "description": "Mono float waveform samples"
+    },
+    "sample_rate": {
+      "type": "int",
+      "required": true,
+      "description": "Waveform sample rate in Hz"
+    },
+    "chunk_id": {
+      "type": "str",
+      "required": true,
+      "min_length": 1,
+      "description": "Caller-provided chunk identifier"
+    },
+    "language": {
+      "type": "enum",
+      "required": true,
+      "values": [
+        "English",
+        "Hindi",
+        "Tamil"
+      ]
+    }
+  },
+  "response_schema": {
+    "chunk_id": "str",
+    "synthetic_probability": "float",
+    "label": "int",
+    "confidence": "float",
+    "quality_flag": "str",
+    "language": "str",
+    "model_version": "str",
+    "features_version": "str"
+  },
+  "audio_requirements": {
+    "input_format": "Mono float waveform or PCM WAV path converted by pipeline",
+    "sample_rate_hz": 16000,
+    "mono_required": true,
+    "normalization": "Finite float waveform clipped and scaled to [-1, 1]",
+    "max_feature_samples": 32000,
+    "language_values": [
+      "English",
+      "Hindi",
+      "Tamil"
+    ]
+  },
+  "startup_command": [
+    "Set-Location 'D:\\SIH_AIML\\ml-service'",
+    "$env:MODEL_ARTIFACT_PATH = \"D:\\SIH_AIML\\ml-service\\model_artifacts\\baseline-v2.joblib\"",
+    "$env:ALLOW_MOCK_PREDICTOR = \"0\"",
+    "python -m uvicorn ml_service.api:app --host 0.0.0.0 --port 8000"
+  ],
+  "benchmark": {
+    "iterations": 100,
+    "mean_ms": 35.09874100185698,
+    "p50_ms": 34.717800008365884,
+    "p95_ms": 38.46830001566559,
+    "peak_traced_memory_mb": 8.85234546661377,
+    "source": "M1_dataset/next_phase_results.json"
+  },
+  "integration_fixture": {
+    "path": "D:\\SIH_AIML\\docs\\fixtures\\m1_to_m3_predict.json",
+    "stream": "1s 440Hz sine wave at 16 kHz mono",
+    "expected_response": {
+      "chunk_id": "m1-fixture-001",
+      "synthetic_probability": 0.4167296917585005,
+      "label": 0,
+      "confidence": 0.5832703082414995,
+      "quality_flag": "model",
+      "language": "English",
+      "model_version": "baseline-logistic-v2",
+      "features_version": "summary-v2"
+    }
+  },
+  "limitations": [
+    "Speaker metadata is not available for this dataset, so no speaker-independent claim is supported.",
+    "ASVspoof OOD evaluation is blocked by missing official label/key metadata in the local archive.",
+    "The validation split was used for threshold selection, so the validation metrics are not an unbiased estimate of unseen generalization.",
+    "This M1 service is CPU-only and intentionally does not include a large pretrained encoder."
+  ]
+}

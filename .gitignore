@@ -30,3 +30,4 @@ ml-service/model_artifacts/baseline-v1.joblib
 # Frontend build/dependencies
 node_modules/
 dist/
+ASVspoof2021_DF_eval/

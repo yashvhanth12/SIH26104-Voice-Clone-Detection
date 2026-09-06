@@ -1,0 +1,11 @@
+{
+  "metadata_schema_version": "1",
+  "model_version": "baseline-v1",
+  "artifact": "artifacts/baseline.joblib",
+  "created_at_utc": "replace-at-training-time",
+  "labels": {"REAL": 0, "AI_GENERATED": 1},
+  "languages": ["English", "Hindi", "Tamil"],
+  "features_version": "summary-v1",
+  "training": {"seed": 26104, "device": "cpu"},
+  "metrics": {"accuracy": 0.0, "balanced_accuracy": 0.0}
+}

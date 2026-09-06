@@ -1,0 +1,67 @@
+{
+  "manifest": "D:\\SIH_AIML\\M1_dataset\\ml_manifest_split.csv",
+  "samples": 2358,
+  "counts_by_language_label": {
+    "English/0": 500,
+    "English/1": 500,
+    "Hindi/0": 178,
+    "Hindi/1": 180,
+    "Tamil/0": 500,
+    "Tamil/1": 500
+  },
+  "missing_fields_or_files": [],
+  "corrupt_or_unreadable": [],
+  "duration_seconds": {
+    "min": 0.046439909297052155,
+    "max": 14.8259410430839,
+    "count": 2358
+  },
+  "split_counts": {
+    "train": 1912,
+    "validation": 446
+  },
+  "baseline_evaluation": {
+    "model_version": "baseline-logistic-v1",
+    "fit_split": "train",
+    "evaluation_split": "validation",
+    "threshold_selection_split": "validation",
+    "threshold": 0.5073125862068056,
+    "artifact": "D:\\SIH_AIML\\ml-service\\model_artifacts\\baseline-v1.joblib",
+    "speaker_metadata_used": false,
+    "asvspoof_used": false,
+    "optimistic_metrics_warning": true
+  },
+  "manifest_verification": {
+    "base_manifest": "D:\\SIH_AIML\\M1_dataset\\ml_manifest.csv",
+    "split_manifest": "D:\\SIH_AIML\\M1_dataset\\ml_manifest_split.csv",
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil"
+    ],
+    "labels": [
+      0,
+      1
+    ],
+    "sources": [
+      "in_domain"
+    ],
+    "base_rows": 2358,
+    "split_rows": 2358,
+    "rows_preserved": true,
+    "speaker_metadata_used": false
+  },
+  "preprocessing_verification": {
+    "container": "wav",
+    "sample_width_bits": 16,
+    "features_version": "summary-v1",
+    "features": [
+      "mean",
+      "rms",
+      "zero_crossing_rate",
+      "peak"
+    ],
+    "max_samples_per_file": 32000,
+    "representative_preprocessing_checked": true
+  }
+}

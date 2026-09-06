@@ -1,0 +1,16 @@
+{
+  "handoff_schema_version": "1",
+  "selected_artifact": "D:\\SIH_AIML\\ml-service\\model_artifacts\\baseline-v1.joblib",
+  "selected_model_version": "baseline-logistic-v1",
+  "manifest": "D:\\SIH_AIML\\M1_dataset\\ml_manifest_split.csv",
+  "fit_split": "train",
+  "evaluation_split": "validation",
+  "threshold": 0.5073125862068056,
+  "speaker_independent": false,
+  "asvspoof_used": false,
+  "preprocessing_contract_rate_match": false,
+  "preprocessing_note": "Validation WAVs are 44.1 kHz while the service contract is 16 kHz; baseline features did not resample.",
+  "encoder_status": "stopped_cpu_budget",
+  "encoder_reason": "No train/validation encoder metrics were produced: measured CPU cost exceeds the configured budget for a reproducible full run.",
+  "service_checks_passed": true
+}

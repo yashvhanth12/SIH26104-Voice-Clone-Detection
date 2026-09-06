@@ -1,0 +1,9 @@
+body { font: 16px system-ui, sans-serif; margin: 2rem auto; max-width: 42rem; padding: 0 1rem; }
+label { display: block; margin: .75rem 0; }
+input, select, button { font: inherit; padding: .45rem; }
+button { cursor: pointer; }
+dl { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+.hidden { display: none; }
+.risk-low { border: 3px solid #2e7d32; padding: 1rem; }
+.risk-medium { border: 3px solid #ed6c02; padding: 1rem; }
+.risk-high { border: 3px solid #c62828; padding: 1rem; }

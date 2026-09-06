@@ -1,0 +1,29 @@
+{
+  "fixture_version": "1",
+  "description": "Deterministic DSP-to-ML smoke fixture; generate the waveform from the recipe.",
+  "request": {
+    "waveform_recipe": {
+      "type": "sine",
+      "amplitude": 0.1,
+      "frequency_hz": 440,
+      "duration_seconds": 1,
+      "sample_rate_hz": 16000,
+      "phase_radians": 0
+    },
+    "sample_rate": 16000,
+    "chunk_id": "m1-fixture-001",
+    "language": "English"
+  },
+  "frozen_decision": {
+    "threshold": 0.5396616505249373,
+    "label": 0,
+    "label_name": "REAL"
+  },
+  "expected_response": {
+    "synthetic_probability": 0.4167296917585005,
+    "confidence": 0.5832703082414995,
+    "quality_flag": "model",
+    "model_version": "baseline-logistic-v2",
+    "features_version": "summary-v2"
+  }
+}

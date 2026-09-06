@@ -1,24 +1,29 @@
-# Logs
-logs
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
 
-node_modules
-dist
-dist-ssr
-*.local
+# Datasets / large audio
+*.wav
+*.flac
+*.mp3
+*.tar
+*.tar.gz
 
-# Editor directories and files
-.vscode/*
-!.vscode/extensions.json
-.idea
-.DS_Store
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
+# Local dataset/data directories
+ml-service/data/
+M1_dataset/English/
+M1_dataset/Hindi/
+M1_dataset/Tamil/
+
+# Local artifacts/cache
+ml-service/artifacts/
+ml-service/model_artifacts/baseline-v1.joblib
+
+# Environment/secrets
+.env
+.env.*
+*.key
+*.pem

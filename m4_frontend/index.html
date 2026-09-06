@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Voice Security Analysis</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <h1>Voice Security Analysis</h1>
+    <p id="status" role="status">Ready for analysis.</p>
+    <form id="analysis-form">
+      <label>Chunk ID <input id="chunk-id" required value="m4-demo-001"></label>
+      <label>Language
+        <select id="language">
+          <option>English</option><option>Hindi</option><option>Tamil</option>
+        </select>
+      </label>
+      <button type="submit">Analyze audio fixture</button>
+    </form>
+    <section id="result" class="hidden" aria-live="polite">
+      <h2 id="risk-level"></h2>
+      <p id="alert"></p>
+      <dl>
+        <dt>AI probability</dt><dd id="ai-probability"></dd>
+        <dt>Risk score</dt><dd id="risk-score"></dd>
+        <dt>Predicted label</dt><dd id="predicted-label"></dd>
+        <dt>Model version</dt><dd id="model-version"></dd>
+        <dt>Analysis status</dt><dd id="analysis-status"></dd>
+      </dl>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -108,3 +108,69 @@ def per_language_metrics(rows: Sequence[dict], probabilities: Sequence[float], t
 
 def label_counts(labels: Iterable[int]) -> dict[int, int]:
     return dict(Counter(labels))
+
+
+FEATURE_NAMES = ("mean", "rms", "zero_crossing_rate", "peak")
+DURATION_BUCKETS = (
+    ("<1.0s", 0.0, 1.0),
+    ("1.0-2.0s", 1.0, 2.0),
+    ("2.0-5.0s", 2.0, 5.0),
+    ("5.0-10.0s", 5.0, 10.0),
+    (">=10.0s", 10.0, None),
+)
+
+
+def error_type(actual: int, predicted: int) -> str:
+    if actual == REAL and predicted == REAL:
+        return "true_negative"
+    if actual == REAL and predicted == AI_GENERATED:
+        return "false_positive"
+    if actual == AI_GENERATED and predicted == REAL:
+        return "false_negative"
+    return "true_positive"
+
+
+def duration_bucket(duration_seconds: float) -> str:
+    for name, start, end in DURATION_BUCKETS:
+        if end is None:
+            if duration_seconds >= start:
+                return name
+            continue
+        if start <= duration_seconds < end:
+            return name
+    return DURATION_BUCKETS[-1][0]
+
+
+def numeric_summary(values: Sequence[float]) -> dict[str, float | int | None]:
+    ordered = sorted(float(value) for value in values)
+    if not ordered:
+        return {"count": 0, "min": None, "max": None, "mean": None, "median": None, "p05": None, "p95": None, "stdev": None}
+
+    def percentile(fraction: float) -> float:
+        if len(ordered) == 1:
+            return ordered[0]
+        position = (len(ordered) - 1) * fraction
+        left = int(position)
+        right = min(len(ordered) - 1, left + 1)
+        weight = position - left
+        return ordered[left] * (1.0 - weight) + ordered[right] * weight
+
+    mean = sum(ordered) / len(ordered)
+    variance = sum((value - mean) ** 2 for value in ordered) / len(ordered)
+    return {
+        "count": len(ordered),
+        "min": ordered[0],
+        "max": ordered[-1],
+        "mean": mean,
+        "median": percentile(0.5),
+        "p05": percentile(0.05),
+        "p95": percentile(0.95),
+        "stdev": variance ** 0.5,
+    }
+
+
+def group_feature_summaries(rows: Sequence[dict]) -> dict[str, dict[str, float | int | None]]:
+    summaries: dict[str, dict[str, float | int | None]] = {}
+    for name in FEATURE_NAMES:
+        summaries[name] = numeric_summary([float(row["features"][name]) for row in rows])
+    return summaries

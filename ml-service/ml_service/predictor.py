@@ -5,12 +5,18 @@ from __future__ import annotations
 import json
 import pickle
 import threading
+import time
 from pathlib import Path
 from typing import Any
 
 from .config import Settings
 from .preprocessing import extract_features_from_waveform
 from .schemas import AI_GENERATED, Label, Language, Prediction
+
+try:
+    from .shadow import run_shadow as _run_shadow
+except Exception:  # pragma: no cover
+    _run_shadow = None  # type: ignore
 
 
 class ModelUnavailableError(RuntimeError):
@@ -86,6 +92,7 @@ class Predictor:
     ) -> Prediction:
         self._load_once()
         language = Language(language)
+        t_baseline_start = time.perf_counter()
         features = extract_features_from_waveform(waveform, sample_rate)
         if self._model is None:
             # This is intentionally deterministic and visibly not a model
@@ -115,7 +122,8 @@ class Predictor:
                 probability_row = probabilities(values)[0]
                 synthetic_probability = float(probability_row[AI_GENERATED])
                 confidence = float(max(probability_row))
-            return Prediction(
+            baseline_latency_ms = (time.perf_counter() - t_baseline_start) * 1000
+            prediction = Prediction(
                 chunk_id=chunk_id,
                 synthetic_probability=max(0.0, min(1.0, synthetic_probability)),
                 label=Label(raw_label),
@@ -125,5 +133,22 @@ class Predictor:
                 model_version=self._version,
                 features_version=features.version,
             )
+            # --- non-blocking shadow: fires AFTER baseline result is built ---
+            if _run_shadow is not None:
+                try:
+                    _run_shadow(
+                        chunk_id=chunk_id,
+                        waveform=list(waveform),
+                        sample_rate=sample_rate,
+                        language=str(language.value),
+                        baseline_prob=float(synthetic_probability),
+                        baseline_label=int(raw_label),
+                        baseline_latency_ms=baseline_latency_ms,
+                    )
+                except Exception:  # pragma: no cover
+                    pass  # shadow must never affect production
+            return prediction
+        except ModelUnavailableError:
+            raise
         except Exception as exc:
             raise ModelUnavailableError(f"model inference failed: {exc}") from exc

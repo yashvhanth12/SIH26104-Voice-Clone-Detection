@@ -1,0 +1,313 @@
+{
+  "experiment_meta": {
+    "task": "M1 Controlled Improvement Experiment",
+    "date": "2026-09-06",
+    "goal": "Improve AI detection/generalization while retaining high validation performance without optimizing only for the 5 external WAVs",
+    "frozen_artifacts_verified": {
+      "baseline_v2_joblib_unmodified": true,
+      "baseline_v2_threshold": 0.5396616505249373,
+      "validation_split_untouched": true,
+      "manifests_unmodified": true,
+      "preprocessing_unmodified": true,
+      "external_ai_wavs_used_for_training": false
+    },
+    "train_samples": 1912,
+    "validation_samples": 446,
+    "external_holdout_samples": 5
+  },
+  "models": {
+    "frozen_baseline_v2": {
+      "name": "baseline-logistic-v2",
+      "estimator": "StandardScaler + LogisticRegression(C=1.0, solver='lbfgs')",
+      "features": [
+        "mean",
+        "rms",
+        "zero_crossing_rate",
+        "peak"
+      ],
+      "decision_threshold": 0.5396616505249373,
+      "threshold_selection_method": "validation F1 maximization (legacy)",
+      "validation_metrics": {
+        "accuracy": 0.8632286995515696,
+        "precision": 0.9358974358974359,
+        "recall": 0.7411167512690355,
+        "f1": 0.8271954674220964,
+        "balanced_accuracy": 0.8504780543493772,
+        "roc_auc": 0.8786210833180438,
+        "fpr": 0.040160642570281124,
+        "fnr": 0.25888324873096447,
+        "confusion_matrix": {
+          "tn": 239,
+          "fp": 10,
+          "fn": 51,
+          "tp": 146
+        }
+      },
+      "per_language_metrics": {
+        "English": {
+          "count": 191,
+          "accuracy": 0.8638743455497382,
+          "precision": 1.0,
+          "recall": 0.7078651685393258,
+          "f1": 0.8289473684210525,
+          "balanced_accuracy": 0.8539325842696629,
+          "roc_auc": 0.9082397003745317,
+          "fpr": 0.0,
+          "fnr": 0.29213483146067415,
+          "confusion_matrix": {
+            "tn": 102,
+            "fp": 0,
+            "fn": 26,
+            "tp": 63
+          }
+        },
+        "Hindi": {
+          "count": 68,
+          "accuracy": 0.7647058823529411,
+          "precision": 1.0,
+          "recall": 0.38461538461538464,
+          "f1": 0.5555555555555556,
+          "balanced_accuracy": 0.6923076923076923,
+          "roc_auc": 0.7793040293040293,
+          "fpr": 0.0,
+          "fnr": 0.6153846153846154,
+          "confusion_matrix": {
+            "tn": 42,
+            "fp": 0,
+            "fn": 16,
+            "tp": 10
+          }
+        },
+        "Tamil": {
+          "count": 187,
+          "accuracy": 0.8983957219251337,
+          "precision": 0.8795180722891566,
+          "recall": 0.8902439024390244,
+          "f1": 0.8848484848484849,
+          "balanced_accuracy": 0.8975029036004646,
+          "roc_auc": 0.9111498257839722,
+          "fpr": 0.09523809523809523,
+          "fnr": 0.10975609756097561,
+          "confusion_matrix": {
+            "tn": 95,
+            "fp": 10,
+            "fn": 9,
+            "tp": 73
+          }
+        }
+      },
+      "external_holdout_evaluation": {
+        "total_samples": 5,
+        "true_positives": 0,
+        "false_negatives": 5,
+        "recall": 0.0,
+        "predictions": [
+          {
+            "file": "OpenAI\\alloy_0.wav",
+            "probability": 0.23880748252927544,
+            "predicted_label": 0,
+            "true_label": 1,
+            "correct": false
+          },
+          {
+            "file": "OpenAI\\alloy_13.wav",
+            "probability": 0.22857085011098896,
+            "predicted_label": 0,
+            "true_label": 1,
+            "correct": false
+          },
+          {
+            "file": "VALLE\\1089-134686-0008.valle_.wav",
+            "probability": 0.07837251247287913,
+            "predicted_label": 0,
+            "true_label": 1,
+            "correct": false
+          },
+          {
+            "file": "VoiceBox\\0.wav",
+            "probability": 0.39542069587733797,
+            "predicted_label": 0,
+            "true_label": 1,
+            "correct": false
+          },
+          {
+            "file": "xTTS\\1963_0.wav",
+            "probability": 0.016180653359063848,
+            "predicted_label": 0,
+            "true_label": 1,
+            "correct": false
+          }
+        ]
+      }
+    },
+    "candidate_v1": {
+      "name": "candidate-gradient-boosting-v1",
+      "estimator": "GradientBoostingClassifier(n_estimators=100, max_depth=3, random_state=26104)",
+      "features": [
+        "mean",
+        "rms",
+        "zero_crossing_rate",
+        "peak"
+      ],
+      "decision_threshold": 0.4869830774594553,
+      "decision_threshold_default": 0.5,
+      "threshold_selection_method": "5-fold out-of-fold train split F1 maximization (leak-free)",
+      "validation_metrics": {
+        "accuracy": 0.8834080717488789,
+        "precision": 0.864321608040201,
+        "recall": 0.8730964467005076,
+        "f1": 0.8686868686868686,
+        "balanced_accuracy": 0.8823313558803743,
+        "roc_auc": 0.9572910933072392,
+        "fpr": 0.10843373493975904,
+        "fnr": 0.12690355329949238,
+        "confusion_matrix": {
+          "tn": 222,
+          "fp": 27,
+          "fn": 25,
+          "tp": 172
+        }
+      },
+      "validation_metrics_at_05": {
+        "accuracy": 0.8856502242152466,
+        "precision": 0.8686868686868687,
+        "recall": 0.8730964467005076,
+        "f1": 0.8708860759493671,
+        "balanced_accuracy": 0.8843393880088883,
+        "roc_auc": 0.9572910933072392,
+        "fpr": 0.10441767068273092,
+        "fnr": 0.12690355329949238,
+        "confusion_matrix": {
+          "tn": 223,
+          "fp": 26,
+          "fn": 25,
+          "tp": 172
+        }
+      },
+      "per_language_metrics": {
+        "English": {
+          "count": 191,
+          "accuracy": 0.8952879581151832,
+          "precision": 0.9367088607594937,
+          "recall": 0.8314606741573034,
+          "f1": 0.880952380952381,
+          "balanced_accuracy": 0.891220533157083,
+          "roc_auc": 0.9308217669090108,
+          "fpr": 0.049019607843137254,
+          "fnr": 0.16853932584269662,
+          "confusion_matrix": {
+            "tn": 97,
+            "fp": 5,
+            "fn": 15,
+            "tp": 74
+          }
+        },
+        "Hindi": {
+          "count": 68,
+          "accuracy": 0.6911764705882353,
+          "precision": 0.5714285714285714,
+          "recall": 0.7692307692307693,
+          "f1": 0.6557377049180327,
+          "balanced_accuracy": 0.7060439560439561,
+          "roc_auc": 0.8736263736263736,
+          "fpr": 0.35714285714285715,
+          "fnr": 0.23076923076923078,
+          "confusion_matrix": {
+            "tn": 27,
+            "fp": 15,
+            "fn": 6,
+            "tp": 20
+          }
+        },
+        "Tamil": {
+          "count": 187,
+          "accuracy": 0.9411764705882353,
+          "precision": 0.9176470588235294,
+          "recall": 0.9512195121951219,
+          "f1": 0.9341317365269461,
+          "balanced_accuracy": 0.9422764227642276,
+          "roc_auc": 0.99198606271777,
+          "fpr": 0.06666666666666667,
+          "fnr": 0.04878048780487805,
+          "confusion_matrix": {
+            "tn": 98,
+            "fp": 7,
+            "fn": 4,
+            "tp": 78
+          }
+        }
+      },
+      "external_holdout_evaluation": {
+        "total_samples": 5,
+        "true_positives": 3,
+        "false_negatives": 2,
+        "recall": 0.6,
+        "predictions": [
+          {
+            "file": "OpenAI\\alloy_0.wav",
+            "probability": 0.07785946762421764,
+            "predicted_label": 0,
+            "predicted_label_at_05": 0,
+            "true_label": 1,
+            "correct": false,
+            "correct_at_05": false
+          },
+          {
+            "file": "OpenAI\\alloy_13.wav",
+            "probability": 0.026138893768547007,
+            "predicted_label": 0,
+            "predicted_label_at_05": 0,
+            "true_label": 1,
+            "correct": false,
+            "correct_at_05": false
+          },
+          {
+            "file": "VALLE\\1089-134686-0008.valle_.wav",
+            "probability": 0.6093561876157929,
+            "predicted_label": 1,
+            "predicted_label_at_05": 1,
+            "true_label": 1,
+            "correct": true,
+            "correct_at_05": true
+          },
+          {
+            "file": "VoiceBox\\0.wav",
+            "probability": 0.8802086631523536,
+            "predicted_label": 1,
+            "predicted_label_at_05": 1,
+            "true_label": 1,
+            "correct": true,
+            "correct_at_05": true
+          },
+          {
+            "file": "xTTS\\1963_0.wav",
+            "probability": 0.8910646958453682,
+            "predicted_label": 1,
+            "predicted_label_at_05": 1,
+            "true_label": 1,
+            "correct": true,
+            "correct_at_05": true
+          }
+        ]
+      }
+    }
+  },
+  "delta_candidate_vs_baseline": {
+    "accuracy_delta": 0.020179372197309364,
+    "precision_delta": -0.07157582785723493,
+    "recall_delta": 0.13197969543147203,
+    "f1_delta": 0.04149140126477224,
+    "balanced_accuracy_delta": 0.03185330153099708,
+    "roc_auc_delta": 0.07867000998919538,
+    "fn_delta": -26,
+    "fp_delta": 17,
+    "hindi_recall_delta": 0.38461538461538464,
+    "hindi_fn_delta": -10,
+    "external_holdout_recall_delta": 0.6
+  },
+  "decision": {
+    "is_candidate_better_overall": true,
+    "recommendation": "The candidate GradientBoostingClassifier demonstrates superior AI detection and generalization: validation F1 increases from 0.8272 to 0.8687 (+0.0415), ROC-AUC jumps from 0.8786 to 0.9573 (+0.0787), validation false negatives drop by more than half (51 -> 25), Hindi AI recall doubles from 0.3846 to 0.7692 (FNs drop from 16 to 6), and external AI holdout recall improves from 0.0% (0/5) to 60.0% (3/5). However, in strict accordance with the prompt constraints ('Do not replace baseline-v2. STOP after the experiment'), baseline-v2 remains the frozen active production artifact.",
+    "production_status": "baseline-v2 kept as frozen production artifact (candidate is evaluated and documented as next-generation candidate without modifying production artifact or API)"
+  }
+}

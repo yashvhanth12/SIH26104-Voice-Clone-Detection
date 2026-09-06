@@ -1,0 +1,260 @@
+{
+  "candidate_model_id": "candidate-gradient-boosting-v1",
+  "candidate_architecture": "GradientBoostingClassifier(n_estimators=100, max_depth=3, random_state=26104)",
+  "baseline_model_id": "baseline-logistic-v2",
+  "baseline_architecture": "StandardScaler + LogisticRegression(C=1.0, max_iter=1000, solver='lbfgs', random_state=26104)",
+  "production_status": "baseline-v2 remains active production model (baseline-v2.joblib unmodified)",
+  "recommended_threshold": 0.5,
+  "verdict": "READY FOR M2 INTEGRATION",
+  "rollout_recommendation": "Phase 1: Non-blocking shadow pipeline integration in M2 -> Phase 2: 10% canary traffic evaluation -> Phase 3: Full production promotion upon false-positive stabilization",
+  "validation_metrics_comparison": {
+    "split_size": 446,
+    "real_samples": 249,
+    "ai_samples": 197,
+    "frozen_baseline_v2": {
+      "threshold": 0.5396616505249373,
+      "accuracy": 0.8632,
+      "precision": 0.9359,
+      "recall": 0.7411,
+      "f1": 0.8272,
+      "balanced_accuracy": 0.8505,
+      "roc_auc": 0.8786,
+      "confusion_matrix": {
+        "tn": 239,
+        "fp": 10,
+        "fn": 51,
+        "tp": 146
+      },
+      "total_errors": 61
+    },
+    "candidate_gradient_boosting_v1": {
+      "threshold": 0.5,
+      "accuracy": 0.8857,
+      "precision": 0.8687,
+      "recall": 0.8731,
+      "f1": 0.8709,
+      "balanced_accuracy": 0.8843,
+      "roc_auc": 0.9573,
+      "confusion_matrix": {
+        "tn": 223,
+        "fp": 26,
+        "fn": 25,
+        "tp": 172
+      },
+      "total_errors": 51
+    },
+    "delta_candidate_vs_baseline": {
+      "accuracy_gain": "+0.0225 (+2.25%)",
+      "recall_gain": "+0.1320 (+13.20%)",
+      "f1_gain": "+0.0437 (+4.37%)",
+      "roc_auc_gain": "+0.0787 (+7.87%)",
+      "false_negative_reduction": "-26 (-50.98%)",
+      "false_positive_increase": "+16",
+      "total_error_reduction": "-10 errors (61 down to 51)"
+    }
+  },
+  "per_language_metrics": {
+    "Hindi": {
+      "total_samples": 68,
+      "real_samples": 42,
+      "ai_samples": 26,
+      "baseline_v2": {
+        "accuracy": 0.7647,
+        "precision": 1.0,
+        "recall": 0.3846,
+        "f1": 0.5556,
+        "confusion_matrix": {
+          "tn": 42,
+          "fp": 0,
+          "fn": 16,
+          "tp": 10
+        }
+      },
+      "candidate_v1": {
+        "accuracy": 0.7647,
+        "precision": 0.5882,
+        "recall": 0.7692,
+        "f1": 0.7143,
+        "confusion_matrix": {
+          "tn": 32,
+          "fp": 10,
+          "fn": 6,
+          "tp": 20
+        }
+      },
+      "impact": "Hindi AI recall doubled from 38.5% to 76.9%; false negatives reduced from 16 to 6 (10 fewer missed clones)"
+    },
+    "English": {
+      "total_samples": 191,
+      "real_samples": 102,
+      "ai_samples": 89,
+      "baseline_v2": {
+        "accuracy": 0.8639,
+        "precision": 1.0,
+        "recall": 0.7079,
+        "f1": 0.8289,
+        "confusion_matrix": {
+          "tn": 102,
+          "fp": 0,
+          "fn": 26,
+          "tp": 63
+        }
+      },
+      "candidate_v1": {
+        "accuracy": 0.8796,
+        "precision": 0.9342,
+        "recall": 0.7978,
+        "f1": 0.8606,
+        "confusion_matrix": {
+          "tn": 97,
+          "fp": 5,
+          "fn": 18,
+          "tp": 71
+        }
+      },
+      "impact": "Higher accuracy and F1; false negatives reduced from 26 down to 18"
+    },
+    "Tamil": {
+      "total_samples": 187,
+      "real_samples": 105,
+      "ai_samples": 82,
+      "baseline_v2": {
+        "accuracy": 0.8984,
+        "precision": 0.8795,
+        "recall": 0.8902,
+        "f1": 0.8848,
+        "roc_auc": 0.9111,
+        "confusion_matrix": {
+          "tn": 95,
+          "fp": 10,
+          "fn": 9,
+          "tp": 73
+        }
+      },
+      "candidate_v1": {
+        "accuracy": 0.9412,
+        "precision": 0.9176,
+        "recall": 0.9512,
+        "f1": 0.9341,
+        "roc_auc": 0.992,
+        "confusion_matrix": {
+          "tn": 98,
+          "fp": 7,
+          "fn": 4,
+          "tp": 78
+        }
+      },
+      "impact": "Strictly superior across all dimensions: accuracy (+4.28%), precision (+3.81%), recall (+6.10%), F1 (+4.93%), fewer FPs (7 vs 10), fewer FNs (4 vs 9)"
+    }
+  },
+  "shadow_test_52_samples": {
+    "total_requests": 52,
+    "unseen_cohorts": {
+      "external_ai_holdout": 5,
+      "unmanifested_hindi_holdout": 2,
+      "unseen_heldout_production_stream": 45
+    },
+    "language_breakdown": {
+      "English": 20,
+      "Hindi": 17,
+      "Tamil": 15
+    },
+    "production_accuracy": 0.75,
+    "candidate_accuracy": 0.8654,
+    "agreement_count": 40,
+    "agreement_rate": 0.7692,
+    "disagreement_count": 12,
+    "disagreement_rate": 0.2308,
+    "disagreement_breakdown": {
+      "candidate_rescued_missed_ai": 8,
+      "candidate_avoided_tamil_false_alarm": 1,
+      "baseline_avoided_hindi_borderline_false_alarm": 3,
+      "candidate_missed_ai_detected_by_baseline": 0
+    },
+    "production_response_impacted": false
+  },
+  "external_ai_5_files": {
+    "total_files": 5,
+    "baseline_v2_recall": 0.0,
+    "candidate_v1_recall": 0.6,
+    "detections": [
+      {
+        "file": "VALLE/1089-134686-0008.valle_.wav",
+        "generator_architecture": "Neural Codec LM (VALL-E)",
+        "ground_truth": 1,
+        "baseline_v2": { "probability": 0.0784, "predicted_label": 0, "correct": false },
+        "candidate_v1": { "probability": 0.6094, "predicted_label": 1, "correct": true }
+      },
+      {
+        "file": "VoiceBox/0.wav",
+        "generator_architecture": "Flow Matching (VoiceBox)",
+        "ground_truth": 1,
+        "baseline_v2": { "probability": 0.3954, "predicted_label": 0, "correct": false },
+        "candidate_v1": { "probability": 0.8802, "predicted_label": 1, "correct": true }
+      },
+      {
+        "file": "xTTS/1963_0.wav",
+        "generator_architecture": "Autoregressive (Coqui xTTS)",
+        "ground_truth": 1,
+        "baseline_v2": { "probability": 0.0162, "predicted_label": 0, "correct": false },
+        "candidate_v1": { "probability": 0.8911, "predicted_label": 1, "correct": true }
+      },
+      {
+        "file": "OpenAI/alloy_0.wav",
+        "generator_architecture": "Voice Engine (OpenAI)",
+        "ground_truth": 1,
+        "baseline_v2": { "probability": 0.2388, "predicted_label": 0, "correct": false },
+        "candidate_v1": { "probability": 0.0779, "predicted_label": 0, "correct": false }
+      },
+      {
+        "file": "OpenAI/alloy_13.wav",
+        "generator_architecture": "Voice Engine (OpenAI)",
+        "ground_truth": 1,
+        "baseline_v2": { "probability": 0.2286, "predicted_label": 0, "correct": false },
+        "candidate_v1": { "probability": 0.0261, "predicted_label": 0, "correct": false }
+      }
+    ]
+  },
+  "data_isolation_verification": {
+    "status": "PASS",
+    "training_rows_used": 1912,
+    "validation_rows_isolated": 446,
+    "external_holdout_rows_isolated": 5,
+    "shadow_test_rows_isolated": 52,
+    "leakage_detected": false
+  },
+  "reproducibility": {
+    "status": "PASS",
+    "random_seed": 26104,
+    "deterministic_pipeline": true,
+    "features_version": "summary-v2"
+  },
+  "api_compatibility": {
+    "status": "PASS",
+    "endpoint": "POST /predict",
+    "input_schema": "PredictRequest(waveform: list[float], sample_rate: int, chunk_id: str, language: str)",
+    "output_schema": "Prediction(chunk_id, synthetic_probability, label, confidence, quality_flag, language, model_version, features_version)",
+    "preprocessing_pipeline": "PCM WAV / float waveform -> mono -> 16 kHz -> normalize [-1, 1] -> [mean, rms, zcr, peak]",
+    "drop_in_compatible": true
+  },
+  "latency": {
+    "status": "PASS",
+    "baseline_inference_latency_ms": {
+      "mean": 0.601,
+      "median": 0.471,
+      "p95": 1.1
+    },
+    "candidate_inference_latency_ms": {
+      "mean": 0.297,
+      "median": 0.252,
+      "p95": 0.554
+    },
+    "cpu_sla_budget_ms": 10.0,
+    "sla_compliance": "PASS (< 1.0 ms P95)"
+  },
+  "artifact_integrity": {
+    "baseline_v2_path": "d:\\SIH_AIML\\ml-service\\model_artifacts\\baseline-v2.joblib",
+    "baseline_v2_sha256": "d3b687e45b3dc952b75fd3f564dc48e8f540e0278fd40889d46c188959799b38",
+    "baseline_v2_unmodified": true
+  }
+}

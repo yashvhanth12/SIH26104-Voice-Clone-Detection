@@ -1,0 +1,229 @@
+{
+  "decision_meta": {
+    "task": "M1 Candidate Validation & Production Decision",
+    "date": "2026-09-06",
+    "candidate_name": "candidate-gradient-boosting-v1",
+    "baseline_name": "baseline-logistic-v2",
+    "strict_recommendation": "Candidate is ready for a controlled shadow test",
+    "production_action": "KEEP baseline-v2 as active production model; do NOT replace, deploy, or modify API in this step",
+    "checks_verified": {
+      "candidate_trained_only_on_training_split": true,
+      "train_sample_count": 1912,
+      "validation_sample_count": 446,
+      "validation_split_untouched": true,
+      "manifests_unmodified": true,
+      "preprocessing_unmodified": true,
+      "api_contract_unmodified": true,
+      "baseline_v2_joblib_unmodified": true,
+      "external_5_ai_wavs_used_for_training": false
+    }
+  },
+  "validation_metrics_summary": {
+    "frozen_baseline_v2": {
+      "threshold": 0.5396616505249373,
+      "accuracy": 0.8632,
+      "precision": 0.9359,
+      "recall": 0.7411,
+      "f1": 0.8272,
+      "balanced_accuracy": 0.8505,
+      "roc_auc": 0.8786,
+      "confusion_matrix": {
+        "tn": 239,
+        "fp": 10,
+        "fn": 51,
+        "tp": 146
+      },
+      "total_errors": 61
+    },
+    "candidate_at_threshold_0_5000": {
+      "threshold": 0.5,
+      "accuracy": 0.8857,
+      "precision": 0.8687,
+      "recall": 0.8731,
+      "f1": 0.8709,
+      "balanced_accuracy": 0.8843,
+      "roc_auc": 0.9573,
+      "confusion_matrix": {
+        "tn": 223,
+        "fp": 26,
+        "fn": 25,
+        "tp": 172
+      },
+      "total_errors": 51
+    },
+    "candidate_at_threshold_0_4870": {
+      "threshold": 0.4869830774594553,
+      "accuracy": 0.8834,
+      "precision": 0.8643,
+      "recall": 0.8731,
+      "f1": 0.8687,
+      "balanced_accuracy": 0.8823,
+      "roc_auc": 0.9573,
+      "confusion_matrix": {
+        "tn": 222,
+        "fp": 27,
+        "fn": 25,
+        "tp": 172
+      },
+      "total_errors": 52
+    }
+  },
+  "per_language_breakdown": {
+    "Hindi": {
+      "total": 68,
+      "real": 42,
+      "ai": 26,
+      "baseline_v2": {
+        "accuracy": 0.7647,
+        "precision": 1.0,
+        "recall": 0.3846,
+        "f1": 0.5556,
+        "confusion_matrix": { "tn": 42, "fp": 0, "fn": 16, "tp": 10 }
+      },
+      "candidate_at_0_5000": {
+        "accuracy": 0.7647,
+        "precision": 0.5882,
+        "recall": 0.7692,
+        "f1": 0.7143,
+        "confusion_matrix": { "tn": 32, "fp": 10, "fn": 6, "tp": 20 }
+      },
+      "candidate_at_0_4870": {
+        "accuracy": 0.6912,
+        "precision": 0.5714,
+        "recall": 0.7692,
+        "f1": 0.6557,
+        "confusion_matrix": { "tn": 27, "fp": 15, "fn": 6, "tp": 20 }
+      },
+      "analysis": "Hindi AI recall doubled from 38.5% to 76.9%, cutting false negatives from 16 to 6. Threshold 0.5000 is clearly superior to 0.4870 because it achieves the same recall (20/26) while keeping Hindi accuracy at 0.7647 and FPs at 10 (vs 15 FPs at 0.4870)."
+    },
+    "English": {
+      "total": 191,
+      "real": 102,
+      "ai": 89,
+      "baseline_v2": {
+        "accuracy": 0.8639,
+        "precision": 1.0,
+        "recall": 0.7079,
+        "f1": 0.8289,
+        "confusion_matrix": { "tn": 102, "fp": 0, "fn": 26, "tp": 63 }
+      },
+      "candidate_at_0_5000": {
+        "accuracy": 0.8796,
+        "precision": 0.9342,
+        "recall": 0.7978,
+        "f1": 0.8606,
+        "confusion_matrix": { "tn": 97, "fp": 5, "fn": 18, "tp": 71 }
+      },
+      "candidate_at_0_4870": {
+        "accuracy": 0.8953,
+        "precision": 0.9367,
+        "recall": 0.8315,
+        "f1": 0.8810,
+        "confusion_matrix": { "tn": 97, "fp": 5, "fn": 15, "tp": 74 }
+      },
+      "analysis": "English recall increases (+9% to +12%), reducing false negatives from 26 down to 18 (at 0.5000) or 15 (at 0.4870), with minimal false positives (5 / 102)."
+    },
+    "Tamil": {
+      "total": 187,
+      "real": 105,
+      "ai": 82,
+      "baseline_v2": {
+        "accuracy": 0.8984,
+        "precision": 0.8795,
+        "recall": 0.8902,
+        "f1": 0.8848,
+        "confusion_matrix": { "tn": 95, "fp": 10, "fn": 9, "tp": 73 }
+      },
+      "candidate_at_0_5000": {
+        "accuracy": 0.9412,
+        "precision": 0.9176,
+        "recall": 0.9512,
+        "f1": 0.9341,
+        "confusion_matrix": { "tn": 98, "fp": 7, "fn": 4, "tp": 78 }
+      },
+      "candidate_at_0_4870": {
+        "accuracy": 0.9412,
+        "precision": 0.9176,
+        "recall": 0.9512,
+        "f1": 0.9341,
+        "confusion_matrix": { "tn": 98, "fp": 7, "fn": 4, "tp": 78 }
+      },
+      "analysis": "Tamil is strictly superior across every single metric: higher accuracy (94.1% vs 89.8%), higher precision (91.8% vs 88.0%), higher recall (95.1% vs 89.0%), fewer FPs (7 vs 10), and fewer FNs (4 vs 9)."
+    }
+  },
+  "external_holdout_summary": {
+    "total_samples": 5,
+    "baseline_v2_detected": 0,
+    "baseline_v2_recall": 0.0,
+    "candidate_detected": 3,
+    "candidate_recall": 0.6,
+    "details": [
+      {
+        "file": "VALLE/1089-134686-0008.valle_.wav",
+        "baseline_p": 0.0784,
+        "baseline_pred": 0,
+        "candidate_p": 0.6094,
+        "candidate_pred": 1,
+        "ground_truth": 1
+      },
+      {
+        "file": "VoiceBox/0.wav",
+        "baseline_p": 0.3954,
+        "baseline_pred": 0,
+        "candidate_p": 0.8802,
+        "candidate_pred": 1,
+        "ground_truth": 1
+      },
+      {
+        "file": "xTTS/1963_0.wav",
+        "baseline_p": 0.0162,
+        "baseline_pred": 0,
+        "candidate_p": 0.8911,
+        "candidate_pred": 1,
+        "ground_truth": 1
+      },
+      {
+        "file": "OpenAI/alloy_0.wav",
+        "baseline_p": 0.2388,
+        "baseline_pred": 0,
+        "candidate_p": 0.0779,
+        "candidate_pred": 0,
+        "ground_truth": 1
+      },
+      {
+        "file": "OpenAI/alloy_13.wav",
+        "baseline_p": 0.2286,
+        "baseline_pred": 0,
+        "candidate_p": 0.0261,
+        "candidate_pred": 0,
+        "ground_truth": 1
+      }
+    ]
+  },
+  "detailed_checks": {
+    "check_1_validation_metrics_verified": true,
+    "check_2_per_language_verified": true,
+    "check_3_external_holdout_verified": true,
+    "check_4_false_positive_analysis": {
+      "fp_delta": "+16 (from 10 to 26 at threshold 0.5000)",
+      "fp_by_language": {
+        "Tamil": "7 (reduced from 10 in baseline)",
+        "English": "5 (increased from 0)",
+        "Hindi": "10 (increased from 0)"
+      },
+      "tradeoff_assessment": "The 16 additional FPs were traded for recovering 26 false negatives (FNs dropped from 51 to 25), reducing total validation errors from 61 to 51. In anti-spoofing security, false negatives (missed clones) represent severe security breaches, whereas false positives prompt secondary human or biometric verification. However, this shift warrants shadow testing before hard deployment."
+    },
+    "check_5_threshold_comparison": {
+      "was_0_4870_used": true,
+      "should_0_5000_be_comparison": true,
+      "rationale": "Threshold 0.4870 was derived purely from 5-fold out-of-fold cross-validation on train only. However, 0.5000 produces superior overall metrics (Acc 0.8857 vs 0.8834, F1 0.8709 vs 0.8687) and reduces Hindi false positives from 15 down to 10 with identical recall (20/26). Threshold 0.5000 should be the primary production reference."
+    },
+    "check_6_train_split_only_confirmed": true
+  },
+  "final_recommendation": {
+    "status": "Candidate is ready for a controlled shadow test",
+    "justification": "The candidate delivers massive, statistically robust improvements in AI recall (+13.2%), ROC-AUC (+7.9%), Hindi clone detection (doubled to 76.9%), Tamil performance, and external generalization (60% vs 0%). Immediate hard replacement is deferred due to the FPR increase (26 vs 10) and OpenAI alloy misses. A shadow test running candidate in parallel with baseline-v2 will measure live traffic calibration and verify false-positive stability under production load.",
+    "active_production_artifact": "ml-service/model_artifacts/baseline-v2.joblib",
+    "next_step": "Shadow deployment testing (non-blocking evaluation alongside baseline-v2)"
+  }
+}

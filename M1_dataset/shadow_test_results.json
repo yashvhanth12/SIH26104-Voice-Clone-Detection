@@ -1,0 +1,1745 @@
+{
+  "shadow_test_meta": {
+    "task": "M1 Controlled Shadow Test",
+    "date": "2026-09-06",
+    "status": "completed",
+    "active_production_model": "baseline-logistic-v2 (baseline-v2.joblib)",
+    "production_model_unmodified": true,
+    "shadow_candidate_model": "candidate-gradient-boosting-v1",
+    "shadow_mode": "non-blocking asynchronous observation",
+    "production_response_impacted": false,
+    "total_requests_processed": 52
+  },
+  "traffic_breakdown": {
+    "external_ai_holdout": 5,
+    "unmanifested_holdout": 2,
+    "unseen_production_stream": 45,
+    "by_language": {
+      "English": 20,
+      "Hindi": 17,
+      "Tamil": 15
+    }
+  },
+  "performance_summary": {
+    "baseline_accuracy": 0.75,
+    "candidate_accuracy": 0.8653846153846154,
+    "agreement_count": 40,
+    "agreement_rate": 0.7692307692307693,
+    "disagreement_count": 12,
+    "disagreement_rate": 0.23076923076923078
+  },
+  "disagreement_breakdown": {
+    "candidate_detected_ai_where_baseline_missed": 8,
+    "candidate_flagged_fp_where_baseline_real": 3,
+    "candidate_missed_ai_where_baseline_detected": 0,
+    "candidate_avoided_fp_where_baseline_flagged": 1
+  },
+  "latency_benchmark_ms": {
+    "production_baseline": {
+      "mean": 0.6010173076923077,
+      "median": 0.47050000000000003,
+      "p95": 1.1001599999999996
+    },
+    "shadow_candidate": {
+      "mean": 0.2966576923076923,
+      "median": 0.2515,
+      "p95": 0.5535699999999999
+    }
+  },
+  "disagreement_cases": [
+    {
+      "request_id": "shadow-req-003",
+      "audio_file": "1089-134686-0008.valle_.wav",
+      "language": "English",
+      "ground_truth": "AI",
+      "baseline_prob": 0.0784,
+      "baseline_pred": "REAL",
+      "candidate_prob": 0.6094,
+      "candidate_pred": "AI",
+      "verdict": "Candidate Correct (AI Caught)"
+    },
+    {
+      "request_id": "shadow-req-004",
+      "audio_file": "0.wav",
+      "language": "English",
+      "ground_truth": "AI",
+      "baseline_prob": 0.3954,
+      "baseline_pred": "REAL",
+      "candidate_prob": 0.8802,
+      "candidate_pred": "AI",
+      "verdict": "Candidate Correct (AI Caught)"
+    },
+    {
+      "request_id": "shadow-req-005",
+      "audio_file": "1963_0.wav",
+      "language": "English",
+      "ground_truth": "AI",
+      "baseline_prob": 0.0162,
+      "baseline_pred": "REAL",
+      "candidate_prob": 0.8911,
+      "candidate_pred": "AI",
+      "verdict": "Candidate Correct (AI Caught)"
+    },
+    {
+      "request_id": "shadow-req-007",
+      "audio_file": "Hindi_AI_000182.wav",
+      "language": "Hindi",
+      "ground_truth": "AI",
+      "baseline_prob": 0.3783,
+      "baseline_pred": "REAL",
+      "candidate_prob": 0.9359,
+      "candidate_pred": "AI",
+      "verdict": "Candidate Correct (AI Caught)"
+    },
+    {
+      "request_id": "shadow-req-025",
+      "audio_file": "Hindi_REAL_000014.wav",
+      "language": "Hindi",
+      "ground_truth": "REAL",
+      "baseline_prob": 0.3547,
+      "baseline_pred": "REAL",
+      "candidate_prob": 0.5807,
+      "candidate_pred": "AI",
+      "verdict": "Baseline Correct (False Alarm Avoided)"
+    },
+    {
+      "request_id": "shadow-req-026",
+      "audio_file": "Hindi_REAL_000146.wav",
+      "language": "Hindi",
+      "ground_truth": "REAL",
+      "baseline_prob": 0.4909,
+      "baseline_pred": "REAL",
+      "candidate_prob": 0.5161,
+      "candidate_pred": "AI",
+      "verdict": "Baseline Correct (False Alarm Avoided)"
+    },
+    {
+      "request_id": "shadow-req-027",
+      "audio_file": "Hindi_REAL_000178.wav",
+      "language": "Hindi",
+      "ground_truth": "REAL",
+      "baseline_prob": 0.4031,
+      "baseline_pred": "REAL",
+      "candidate_prob": 0.5574,
+      "candidate_pred": "AI",
+      "verdict": "Baseline Correct (False Alarm Avoided)"
+    },
+    {
+      "request_id": "shadow-req-031",
+      "audio_file": "Hindi_AI_000081.wav",
+      "language": "Hindi",
+      "ground_truth": "AI",
+      "baseline_prob": 0.4572,
+      "baseline_pred": "REAL",
+      "candidate_prob": 0.9188,
+      "candidate_pred": "AI",
+      "verdict": "Candidate Correct (AI Caught)"
+    },
+    {
+      "request_id": "shadow-req-033",
+      "audio_file": "Hindi_AI_000076.wav",
+      "language": "Hindi",
+      "ground_truth": "AI",
+      "baseline_prob": 0.5055,
+      "baseline_pred": "REAL",
+      "candidate_prob": 0.9169,
+      "candidate_pred": "AI",
+      "verdict": "Candidate Correct (AI Caught)"
+    },
+    {
+      "request_id": "shadow-req-035",
+      "audio_file": "Hindi_AI_000028.wav",
+      "language": "Hindi",
+      "ground_truth": "AI",
+      "baseline_prob": 0.3087,
+      "baseline_pred": "REAL",
+      "candidate_prob": 0.9521,
+      "candidate_pred": "AI",
+      "verdict": "Candidate Correct (AI Caught)"
+    },
+    {
+      "request_id": "shadow-req-037",
+      "audio_file": "Hindi_AI_000063.wav",
+      "language": "Hindi",
+      "ground_truth": "AI",
+      "baseline_prob": 0.3604,
+      "baseline_pred": "REAL",
+      "candidate_prob": 0.8342,
+      "candidate_pred": "AI",
+      "verdict": "Candidate Correct (AI Caught)"
+    },
+    {
+      "request_id": "shadow-req-042",
+      "audio_file": "Tamil_REAL_000475.wav",
+      "language": "Tamil",
+      "ground_truth": "REAL",
+      "baseline_prob": 0.5507,
+      "baseline_pred": "AI",
+      "candidate_prob": 0.0526,
+      "candidate_pred": "REAL",
+      "verdict": "Candidate Correct (AI Caught)"
+    }
+  ],
+  "records": [
+    {
+      "request_id": "shadow-req-001",
+      "audio_file": "alloy_0.wav",
+      "category": "external_ai_holdout",
+      "description": "External AI (OpenAI/alloy_0.wav)",
+      "language": "English",
+      "ground_truth": 1,
+      "production": {
+        "model_version": "baseline-logistic-v2",
+        "threshold": 0.5396616505249373,
+        "probability": 0.23880748252927544,
+        "label": 0,
+        "latency_ms": 1.1898,
+        "returned_to_user": true
+      },
+      "shadow": {
+        "model_version": "candidate-gradient-boosting-v1",
+        "threshold": 0.5,
+        "probability": 0.07785946762421764,
+        "label": 0,
+        "latency_ms": 0.5461,
+        "non_blocking": true
+      },
+      "disagreement": false,
+      "disagreement_type": "none",
+      "correctness": {
+        "baseline_correct": false,
+        "candidate_correct": false
+      }
+    },
+    {
+      "request_id": "shadow-req-002",
+      "audio_file": "alloy_13.wav",
+      "category": "external_ai_holdout",
+      "description": "External AI (OpenAI/alloy_13.wav)",
+      "language": "English",
+      "ground_truth": 1,
+      "production": {
+        "model_version": "baseline-logistic-v2",
+        "threshold": 0.5396616505249373,
+        "probability": 0.22857085011098907,
+        "label": 0,
+        "latency_ms": 0.6985,
+        "returned_to_user": true
+      },
+      "shadow": {
+        "model_version": "candidate-gradient-boosting-v1",
+        "threshold": 0.5,
+        "probability": 0.026138893768547007,
+        "label": 0,
+        "latency_ms": 0.4493,
+        "non_blocking": true
+      },
+      "disagreement": false,
+      "disagreement_type": "none",
+      "correctness": {
+        "baseline_correct": false,
+        "candidate_correct": false
+      }
+    },
+    {
+      "request_id": "shadow-req-003",
+      "audio_file": "1089-134686-0008.valle_.wav",
+      "category": "external_ai_holdout",
+      "description": "External AI (VALLE/1089-134686-0008.valle_.wav)",
+      "language": "English",
+      "ground_truth": 1,
+      "production": {
+        "model_version": "baseline-logistic-v2",
+        "threshold": 0.5396616505249373,
+        "probability": 0.07837251247287916,
+        "label": 0,
+        "latency_ms": 0.4692,
+        "returned_to_user": true
+      },
+      "shadow": {
+        "model_version": "candidate-gradient-boosting-v1",
+        "threshold": 0.5,
+        "probability": 0.6093561876157929,
+        "label": 1,
+        "latency_ms": 0.2527,
+        "non_blocking": true
+      },
+      "disagreement": true,
+      "disagreement_type": "candidate_ai__baseline_real",
+      "correctness": {
+        "baseline_correct": false,
+        "candidate_correct": true
+      }
+    },
+    {
+      "request_id": "shadow-req-004",
+      "audio_file": "0.wav",
+      "category": "external_ai_holdout",
+      "description": "External AI (VoiceBox/0.wav)",
+      "language": "English",
+      "ground_truth": 1,
+      "production": {
+        "model_version": "baseline-logistic-v2",
+        "threshold": 0.5396616505249373,
+        "probability": 0.39542069587733797,
+        "label": 0,
+        "latency_ms": 0.4897,
+        "returned_to_user": true
+      },
+      "shadow": {
+        "model_version": "candidate-gradient-boosting-v1",
+        "threshold": 0.5,
+        "probability": 0.8802086631523536,
+        "label": 1,
+        "latency_ms": 0.2431,
+        "non_blocking": true
+      },
+      "disagreement": true,
+      "disagreement_type": "candidate_ai__baseline_real",
+      "correctness": {
+        "baseline_correct": false,
+        "candidate_correct": true
+      }
+    },
+    {
+      "request_id": "shadow-req-005",
+      "audio_file": "1963_0.wav",
+      "category": "external_ai_holdout",
+      "description": "External AI (xTTS/1963_0.wav)",
+      "language": "English",
+      "ground_truth": 1,
+      "production": {
+        "model_version": "baseline-logistic-v2",
+        "threshold": 0.5396616505249373,
+        "probability": 0.016180653359063848,
+        "label": 0,
+        "latency_ms": 0.4474,
+        "returned_to_user": true
+      },
+      "shadow": {
+        "model_version": "candidate-gradient-boosting-v1",
+        "threshold": 0.5,
+        "probability": 0.8910646958453682,
+        "label": 1,
+        "latency_ms": 0.2432,
+        "non_blocking": true
+      },
+      "disagreement": true,
+      "disagreement_type": "candidate_ai__baseline_real",
+      "correctness": {
+        "baseline_correct": false,
+        "candidate_correct": true
+      }
+    },
+    {
+      "request_id": "shadow-req-006",
+      "audio_file": "Hindi_REAL_000180.wav",
+      "category": "unmanifested_holdout",
+      "description": "Unmanifested in-domain (Hindi_REAL_000180.wav)",
+      "language": "Hindi",
+      "ground_truth": 0,
+      "production": {
+        "model_version": "baseline-logistic-v2",
+        "threshold": 0.5396616505249373,
+        "probability": 0.3932020552595622,
+        "label": 0,
+        "latency_ms": 3.2087,
+        "returned_to_user": true
+      },
+      "shadow": {
+        "model_version": "candidate-gradient-boosting-v1",
+        "threshold": 0.5,
+        "probability": 0.15580906115382534,
+        "label": 0,
+        "latency_ms": 0.2531,
+        "non_blocking": true
+      },
+      "disagreement": false,
+      "disagreement_type": "none",
+      "correctness": {
+        "baseline_correct": true,
+        "candidate_correct": true
+      }
+    },
+    {
+      "request_id": "shadow-req-007",
+      "audio_file": "Hindi_AI_000182.wav",
+      "category": "unmanifested_holdout",
+      "description": "Unmanifested in-domain (Hindi_AI_000182.wav)",
+      "language": "Hindi",
+      "ground_truth": 1,
+      "production": {
+        "model_version": "baseline-logistic-v2",
+        "threshold": 0.5396616505249373,
+        "probability": 0.3782864007354003,
+        "label": 0,
+        "latency_ms": 0.474,
+        "returned_to_user": true
+      },
+      "shadow": {
+        "model_version": "candidate-gradient-boosting-v1",
+        "threshold": 0.5,
+        "probability": 0.9359475947468565,
+        "label": 1,
+        "latency_ms": 0.2583,
+        "non_blocking": true
+      },
+      "disagreement": true,
+      "disagreement_type": "candidate_ai__baseline_real",
+      "correctness": {
+        "baseline_correct": false,
+        "candidate_correct": true
+      }
+    },
+    {
+      "request_id": "shadow-req-008",
+      "audio_file": "English_REAL_000386.wav",
+      "category": "unseen_production_stream",
+      "description": "Held-out production audio (English REAL)",
+      "language": "English",
+      "ground_truth": 0,
+      "production": {
+        "model_version": "baseline-logistic-v2",
+        "threshold": 0.5396616505249373,
+        "probability": 0.25139082206456437,
+        "label": 0,
+        "latency_ms": 1.0584,
+        "returned_to_user": true
+      },
+      "shadow": {
+        "model_version": "candidate-gradient-boosting-v1",
+        "threshold": 0.5,
+        "probability": 0.21410520982692235,
+        "label": 0,
+        "latency_ms": 0.5627,
+        "non_blocking": true
+      },
+      "disagreement": false,
+      "disagreement_type": "none",
+      "correctness": {
+        "baseline_correct": true,
+        "candidate_correct": true
+      }
+    },
+    {
+      "request_id": "shadow-req-009",
+      "audio_file": "English_REAL_000169.wav",
+      "category": "unseen_production_stream",
+      "description": "Held-out production audio (English REAL)",
+      "language": "English",
+      "ground_truth": 0,
+      "production": {
+        "model_version": "baseline-logistic-v2",
+        "threshold": 0.5396616505249373,
+        "probability": 0.2475019808289805,
+        "label": 0,
+        "latency_ms": 0.4604,
+        "returned_to_user": true
+      },
+      "shadow": {
+        "model_version": "candidate-gradient-boosting-v1",
+        "threshold": 0.5,
+        "probability": 0.21708244920866765,
+        "label": 0,
+        "latency_ms": 0.2487,
+        "non_blocking": true
+      },
+      "disagreement": false,
+      "disagreement_type": "none",
+      "correctness": {
+        "baseline_correct": true,
+        "candidate_correct": true
+      }
+    },
+    {
+      "request_id": "shadow-req-010",
+      "audio_file": "English_REAL_000296.wav",
+      "category": "unseen_production_stream",
+      "description": "Held-out production audio (English REAL)",
+      "language": "English",
+      "ground_truth": 0,
+      "production": {
+        "model_version": "baseline-logistic-v2",
+        "threshold": 0.5396616505249373,
+        "probability": 0.19760719262768014,
+        "label": 0,
+        "latency_ms": 0.4531,
+        "returned_to_user": true
+      },
+      "shadow": {
+        "model_version": "candidate-gradient-boosting-v1",
+        "threshold": 0.5,
+        "probability": 0.32108921945204955,
+        "label": 0,
+        "latency_ms": 0.2411,
+        "non_blocking": true
+      },
+      "disagreement": false,
+      "disagreement_type": "none",
+      "correctness": {
+        "baseline_correct": true,
+        "candidate_correct": true
+      }
+    },
+    {
+      "request_id": "shadow-req-011",
+      "audio_file": "English_REAL_000092.wav",
+      "category": "unseen_production_stream",
+      "description": "Held-out production audio (English REAL)",
+      "language": "English",
+      "ground_truth": 0,
+      "production": {
+        "model_version": "baseline-logistic-v2",
+        "threshold": 0.5396616505249373,
+        "probability": 0.2359579899776339,
+        "label": 0,
+        "latency_ms": 0.4707,
+        "returned_to_user": true
+      },
+      "shadow": {
+        "model_version": "candidate-gradient-boosting-v1",
+        "threshold": 0.5,
+        "probability": 0.21708244920866765,
+        "label": 0,
+        "latency_ms": 0.2651,
+        "non_blocking": true
+      },
+      "disagreement": false,
+      "disagreement_type": "none",
+      "correctness": {
+        "baseline_correct": true,
+        "candidate_correct": true
+      }
+    },
+    {
+      "request_id": "shadow-req-012",
+      "audio_file": "English_REAL_000291.wav",
+      "category": "unseen_production_stream",
+      "description": "Held-out production audio (English REAL)",
+      "language": "English",
+      "ground_truth": 0,
+      "production": {
+        "model_version": "baseline-logistic-v2",
+        "threshold": 0.5396616505249373,
+        "probability": 0.13123753234799915,
+        "label": 0,
+        "latency_ms": 0.4659,
+        "returned_to_user": true
+      },
+      "shadow": {
+        "model_version": "candidate-gradient-boosting-v1",
+        "threshold": 0.5,
+        "probability": 0.051499920917851334,
+        "label": 0,
+        "latency_ms": 0.2435,
+        "non_blocking": true
+      },
+      "disagreement": false,
+      "disagreement_type": "none",
+      "correctness": {
+        "baseline_correct": true,
+        "candidate_correct": true
+      }
+    },
+    {
+      "request_id": "shadow-req-013",
+      "audio_file": "English_REAL_000323.wav",
+      "category": "unseen_production_stream",
+      "description": "Held-out production audio (English REAL)",
+      "language": "English",
+      "ground_truth": 0,
+      "production": {
+        "model_version": "baseline-logistic-v2",
+        "threshold": 0.5396616505249373,
+        "probability": 0.21598015109401186,
+        "label": 0,
+        "latency_ms": 0.9639,
+        "returned_to_user": true
+      },
+      "shadow": {
+        "model_version": "candidate-gradient-boosting-v1",
+        "threshold": 0.5,
+        "probability": 0.07294603466542114,
+        "label": 0,
+        "latency_ms": 0.3186,
+        "non_blocking": true
+      },
+      "disagreement": false,
+      "disagreement_type": "none",
+      "correctness": {
+        "baseline_correct": true,
+        "candidate_correct": true
+      }
+    },
+    {
+      "request_id": "shadow-req-014",
+      "audio_file": "English_REAL_000358.wav",
+      "category": "unseen_production_stream",
+      "description": "Held-out production audio (English REAL)",
+      "language": "English",
+      "ground_truth": 0,
+      "production": {
+        "model_version": "baseline-logistic-v2",
+        "threshold": 0.5396616505249373,
+        "probability": 0.16848213569100196,
+        "label": 0,
+        "latency_ms": 0.5021,
+        "returned_to_user": true
+      },
+      "shadow": {
+        "model_version": "candidate-gradient-boosting-v1",
+        "threshold": 0.5,
+        "probability": 0.05260862503575851,
+        "label": 0,
+        "latency_ms": 0.2675,
+        "non_blocking": true
+      },
+      "disagreement": false,
+      "disagreement_type": "none",
+      "correctness": {
+        "baseline_correct": true,
+        "candidate_correct": true
+      }
+    },
+    {
+      "request_id": "shadow-req-015",
+      "audio_file": "English_REAL_000035.wav",
+      "category": "unseen_production_stream",
+      "description": "Held-out production audio (English REAL)",
+      "language": "English",
+      "ground_truth": 0,
+      "production": {
+        "model_version": "baseline-logistic-v2",
+        "threshold": 0.5396616505249373,
+        "probability": 0.19921017592164114,
+        "label": 0,
+        "latency_ms": 0.6839,
+        "returned_to_user": true
+      },
+      "shadow": {
+        "model_version": "candidate-gradient-boosting-v1",
+        "threshold": 0.5,
+        "probability": 0.14011340225327581,
+        "label": 0,
+        "latency_ms": 0.5417,
+        "non_blocking": true
+      },
+      "disagreement": false,
+      "disagreement_type": "none",
+      "correctness": {
+        "baseline_correct": true,
+        "candidate_correct": true
+      }
+    },
+    {
+      "request_id": "shadow-req-016",
+      "audio_file": "English_AI_000240.wav",
+      "category": "unseen_production_stream",
+      "description": "Held-out production audio (English AI)",
+      "language": "English",
+      "ground_truth": 1,
+      "production": {
+        "model_version": "baseline-logistic-v2",
+        "threshold": 0.5396616505249373,
+        "probability": 0.6597871978809556,
+        "label": 1,
+        "latency_ms": 0.4491,
+        "returned_to_user": true
+      },
+      "shadow": {
+        "model_version": "candidate-gradient-boosting-v1",
+        "threshold": 0.5,
+        "probability": 0.97656499200393,
+        "label": 1,
+        "latency_ms": 0.2381,
+        "non_blocking": true
+      },
+      "disagreement": false,
+      "disagreement_type": "none",
+      "correctness": {
+        "baseline_correct": true,
+        "candidate_correct": true
+      }
+    },
+    {
+      "request_id": "shadow-req-017",
+      "audio_file": "English_AI_000103.wav",
+      "category": "unseen_production_stream",
+      "description": "Held-out production audio (English AI)",
+      "language": "English",
+      "ground_truth": 1,
+      "production": {
+        "model_version": "baseline-logistic-v2",
+        "threshold": 0.5396616505249373,
+        "probability": 0.9324008640885086,
+        "label": 1,
+        "latency_ms": 0.4515,
+        "returned_to_user": true
+      },
+      "shadow": {
+        "model_version": "candidate-gradient-boosting-v1",
+        "threshold": 0.5,
+        "probability": 0.972983180249858,
+        "label": 1,
+        "latency_ms": 0.2416,
+        "non_blocking": true
+      },
+      "disagreement": false,
+      "disagreement_type": "none",
+      "correctness": {
+        "baseline_correct": true,
+        "candidate_correct": true
+      }
+    },
+    {
+      "request_id": "shadow-req-018",
+      "audio_file": "English_AI_000391.wav",
+      "category": "unseen_production_stream",
+      "description": "Held-out production audio (English AI)",
+      "language": "English",
+      "ground_truth": 1,
+      "production": {
+        "model_version": "baseline-logistic-v2",
+        "threshold": 0.5396616505249373,
+        "probability": 0.6608713399156967,
+        "label": 1,
+        "latency_ms": 0.4561,
+        "returned_to_user": true
+      },
+      "shadow": {
+        "model_version": "candidate-gradient-boosting-v1",
+        "threshold": 0.5,
+        "probability": 0.9343661620816048,
+        "label": 1,
+        "latency_ms": 0.235,
+        "non_blocking": true
+      },
+      "disagreement": false,
+      "disagreement_type": "none",
+      "correctness": {
+        "baseline_correct": true,
+        "candidate_correct": true
+      }
+    },
+    {
+      "request_id": "shadow-req-019",
+      "audio_file": "English_AI_000462.wav",
+      "category": "unseen_production_stream",
+      "description": "Held-out production audio (English AI)",
+      "language": "English",
+      "ground_truth": 1,
+      "production": {
+        "model_version": "baseline-logistic-v2",
+        "threshold": 0.5396616505249373,
+        "probability": 0.8559226052225745,
+        "label": 1,
+        "latency_ms": 0.4604,
+        "returned_to_user": true
+      },
+      "shadow": {
+        "model_version": "candidate-gradient-boosting-v1",
+        "threshold": 0.5,
+        "probability": 0.9807310429988978,
+        "label": 1,
+        "latency_ms": 0.2398,
+        "non_blocking": true
+      },
+      "disagreement": false,
+      "disagreement_type": "none",
+      "correctness": {
+        "baseline_correct": true,
+        "candidate_correct": true
+      }
+    },
+    {
+      "request_id": "shadow-req-020",
+      "audio_file": "English_AI_000073.wav",
+      "category": "unseen_production_stream",
+      "description": "Held-out production audio (English AI)",
+      "language": "English",
+      "ground_truth": 1,
+      "production": {
+        "model_version": "baseline-logistic-v2",
+        "threshold": 0.5396616505249373,
+        "probability": 0.5904328049850402,
+        "label": 1,
+        "latency_ms": 0.4579,
+        "returned_to_user": true
+      },
+      "shadow": {
+        "model_version": "candidate-gradient-boosting-v1",
+        "threshold": 0.5,
+        "probability": 0.9117045039777878,
+        "label": 1,
+        "latency_ms": 0.2445,
+        "non_blocking": true
+      },
+      "disagreement": false,
+      "disagreement_type": "none",
+      "correctness": {
+        "baseline_correct": true,
+        "candidate_correct": true
+      }
+    },
+    {
+      "request_id": "shadow-req-021",
+      "audio_file": "English_AI_000120.wav",
+      "category": "unseen_production_stream",
+      "description": "Held-out production audio (English AI)",
+      "language": "English",
+      "ground_truth": 1,
+      "production": {
+        "model_version": "baseline-logistic-v2",
+        "threshold": 0.5396616505249373,
+        "probability": 0.715709817358934,
+        "label": 1,
+        "latency_ms": 0.4971,
+        "returned_to_user": true
+      },
+      "shadow": {
+        "model_version": "candidate-gradient-boosting-v1",
+        "threshold": 0.5,
+        "probability": 0.9807310429988978,
+        "label": 1,
+        "latency_ms": 0.2604,
+        "non_blocking": true
+      },
+      "disagreement": false,
+      "disagreement_type": "none",
+      "correctness": {
+        "baseline_correct": true,
+        "candidate_correct": true
+      }
+    },
+    {
+      "request_id": "shadow-req-022",
+      "audio_file": "English_AI_000427.wav",
+      "category": "unseen_production_stream",
+      "description": "Held-out production audio (English AI)",
+      "language": "English",
+      "ground_truth": 1,
+      "production": {
+        "model_version": "baseline-logistic-v2",
+        "threshold": 0.5396616505249373,
+        "probability": 0.23197230720499945,
+        "label": 0,
+        "latency_ms": 0.4478,
+        "returned_to_user": true
+      },
+      "shadow": {
+        "model_version": "candidate-gradient-boosting-v1",
+        "threshold": 0.5,
+        "probability": 0.16436172449406294,
+        "label": 0,
+        "latency_ms": 0.236,
+        "non_blocking": true
+      },
+      "disagreement": false,
+      "disagreement_type": "none",
+      "correctness": {
+        "baseline_correct": false,
+        "candidate_correct": false
+      }
+    },
+    {
+      "request_id": "shadow-req-023",
+      "audio_file": "Hindi_REAL_000119.wav",
+      "category": "unseen_production_stream",
+      "description": "Held-out production audio (Hindi REAL)",
+      "language": "Hindi",
+      "ground_truth": 0,
+      "production": {
+        "model_version": "baseline-logistic-v2",
+        "threshold": 0.5396616505249373,
+        "probability": 0.47272700463024026,
+        "label": 0,
+        "latency_ms": 0.4651,
+        "returned_to_user": true
+      },
+      "shadow": {
+        "model_version": "candidate-gradient-boosting-v1",
+        "threshold": 0.5,
+        "probability": 0.08466754855202718,
+        "label": 0,
+        "latency_ms": 0.243,
+        "non_blocking": true
+      },
+      "disagreement": false,
+      "disagreement_type": "none",
+      "correctness": {
+        "baseline_correct": true,
+        "candidate_correct": true
+      }
+    },
+    {
+      "request_id": "shadow-req-024",
+      "audio_file": "Hindi_REAL_000176.wav",
+      "category": "unseen_production_stream",
+      "description": "Held-out production audio (Hindi REAL)",
+      "language": "Hindi",
+      "ground_truth": 0,
+      "production": {
+        "model_version": "baseline-logistic-v2",
+        "threshold": 0.5396616505249373,
+        "probability": 0.4504915073109855,
+        "label": 0,
+        "latency_ms": 0.4892,
+        "returned_to_user": true
+      },
+      "shadow": {
+        "model_version": "candidate-gradient-boosting-v1",
+        "threshold": 0.5,
+        "probability": 0.14314141009471873,
+        "label": 0,
+        "latency_ms": 0.2582,
+        "non_blocking": true
+      },
+      "disagreement": false,
+      "disagreement_type": "none",
+      "correctness": {
+        "baseline_correct": true,
+        "candidate_correct": true
+      }
+    },
+    {
+      "request_id": "shadow-req-025",
+      "audio_file": "Hindi_REAL_000014.wav",
+      "category": "unseen_production_stream",
+      "description": "Held-out production audio (Hindi REAL)",
+      "language": "Hindi",
+      "ground_truth": 0,
+      "production": {
+        "model_version": "baseline-logistic-v2",
+        "threshold": 0.5396616505249373,
+        "probability": 0.3546580068256187,
+        "label": 0,
+        "latency_ms": 0.4757,
+        "returned_to_user": true
+      },
+      "shadow": {
+        "model_version": "candidate-gradient-boosting-v1",
+        "threshold": 0.5,
+        "probability": 0.5806816385872876,
+        "label": 1,
+        "latency_ms": 0.2445,
+        "non_blocking": true
+      },
+      "disagreement": true,
+      "disagreement_type": "candidate_ai__baseline_real",
+      "correctness": {
+        "baseline_correct": true,
+        "candidate_correct": false
+      }
+    },
+    {
+      "request_id": "shadow-req-026",
+      "audio_file": "Hindi_REAL_000146.wav",
+      "category": "unseen_production_stream",
+      "description": "Held-out production audio (Hindi REAL)",
+      "language": "Hindi",
+      "ground_truth": 0,
+      "production": {
+        "model_version": "baseline-logistic-v2",
+        "threshold": 0.5396616505249373,
+        "probability": 0.4908746337019309,
+        "label": 0,
+        "latency_ms": 0.8698,
+        "returned_to_user": true
+      },
+      "shadow": {
+        "model_version": "candidate-gradient-boosting-v1",
+        "threshold": 0.5,
+        "probability": 0.516109363883691,
+        "label": 1,
+        "latency_ms": 0.2836,
+        "non_blocking": true
+      },
+      "disagreement": true,
+      "disagreement_type": "candidate_ai__baseline_real",
+      "correctness": {
+        "baseline_correct": true,
+        "candidate_correct": false
+      }
+    },
+    {
+      "request_id": "shadow-req-027",
+      "audio_file": "Hindi_REAL_000178.wav",
+      "category": "unseen_production_stream",
+      "description": "Held-out production audio (Hindi REAL)",
+      "language": "Hindi",
+      "ground_truth": 0,
+      "production": {
+        "model_version": "baseline-logistic-v2",
+        "threshold": 0.5396616505249373,
+        "probability": 0.4031219689013365,
+        "label": 0,
+        "latency_ms": 0.5039,
+        "returned_to_user": true
+      },
+      "shadow": {
+        "model_version": "candidate-gradient-boosting-v1",
+        "threshold": 0.5,
+        "probability": 0.5573809987978433,
+        "label": 1,
+        "latency_ms": 0.2801,
+        "non_blocking": true
+      },
+      "disagreement": true,
+      "disagreement_type": "candidate_ai__baseline_real",
+      "correctness": {
+        "baseline_correct": true,
+        "candidate_correct": false
+      }
+    },
+    {
+      "request_id": "shadow-req-028",
+      "audio_file": "Hindi_REAL_000065.wav",
+      "category": "unseen_production_stream",
+      "description": "Held-out production audio (Hindi REAL)",
+      "language": "Hindi",
+      "ground_truth": 0,
+      "production": {
+        "model_version": "baseline-logistic-v2",
+        "threshold": 0.5396616505249373,
+        "probability": 0.4137496451260732,
+        "label": 0,
+        "latency_ms": 0.4711,
+        "returned_to_user": true
+      },
+      "shadow": {
+        "model_version": "candidate-gradient-boosting-v1",
+        "threshold": 0.5,
+        "probability": 0.18234645468043487,
+        "label": 0,
+        "latency_ms": 0.2422,
+        "non_blocking": true
+      },
+      "disagreement": false,
+      "disagreement_type": "none",
+      "correctness": {
+        "baseline_correct": true,
+        "candidate_correct": true
+      }
+    },
+    {
+      "request_id": "shadow-req-029",
+      "audio_file": "Hindi_REAL_000177.wav",
+      "category": "unseen_production_stream",
+      "description": "Held-out production audio (Hindi REAL)",
+      "language": "Hindi",
+      "ground_truth": 0,
+      "production": {
+        "model_version": "baseline-logistic-v2",
+        "threshold": 0.5396616505249373,
+        "probability": 0.46216623575871857,
+        "label": 0,
+        "latency_ms": 0.4674,
+        "returned_to_user": true
+      },
+      "shadow": {
+        "model_version": "candidate-gradient-boosting-v1",
+        "threshold": 0.5,
+        "probability": 0.10297655175461431,
+        "label": 0,
+        "latency_ms": 0.2529,
+        "non_blocking": true
+      },
+      "disagreement": false,
+      "disagreement_type": "none",
+      "correctness": {
+        "baseline_correct": true,
+        "candidate_correct": true
+      }
+    },
+    {
+      "request_id": "shadow-req-030",
+      "audio_file": "Hindi_REAL_000133.wav",
+      "category": "unseen_production_stream",
+      "description": "Held-out production audio (Hindi REAL)",
+      "language": "Hindi",
+      "ground_truth": 0,
+      "production": {
+        "model_version": "baseline-logistic-v2",
+        "threshold": 0.5396616505249373,
+        "probability": 0.41845670468025165,
+        "label": 0,
+        "latency_ms": 0.5037,
+        "returned_to_user": true
+      },
+      "shadow": {
+        "model_version": "candidate-gradient-boosting-v1",
+        "threshold": 0.5,
+        "probability": 0.14314141009471873,
+        "label": 0,
+        "latency_ms": 0.2611,
+        "non_blocking": true
+      },
+      "disagreement": false,
+      "disagreement_type": "none",
+      "correctness": {
+        "baseline_correct": true,
+        "candidate_correct": true
+      }
+    },
+    {
+      "request_id": "shadow-req-031",
+      "audio_file": "Hindi_AI_000081.wav",
+      "category": "unseen_production_stream",
+      "description": "Held-out production audio (Hindi AI)",
+      "language": "Hindi",
+      "ground_truth": 1,
+      "production": {
+        "model_version": "baseline-logistic-v2",
+        "threshold": 0.5396616505249373,
+        "probability": 0.4571847527264976,
+        "label": 0,
+        "latency_ms": 0.4451,
+        "returned_to_user": true
+      },
+      "shadow": {
+        "model_version": "candidate-gradient-boosting-v1",
+        "threshold": 0.5,
+        "probability": 0.918833779753904,
+        "label": 1,
+        "latency_ms": 0.2399,
+        "non_blocking": true
+      },
+      "disagreement": true,
+      "disagreement_type": "candidate_ai__baseline_real",
+      "correctness": {
+        "baseline_correct": false,
+        "candidate_correct": true
+      }
+    },
+    {
+      "request_id": "shadow-req-032",
+      "audio_file": "Hindi_AI_000151.wav",
+      "category": "unseen_production_stream",
+      "description": "Held-out production audio (Hindi AI)",
+      "language": "Hindi",
+      "ground_truth": 1,
+      "production": {
+        "model_version": "baseline-logistic-v2",
+        "threshold": 0.5396616505249373,
+        "probability": 0.6028097514480221,
+        "label": 1,
+        "latency_ms": 0.712,
+        "returned_to_user": true
+      },
+      "shadow": {
+        "model_version": "candidate-gradient-boosting-v1",
+        "threshold": 0.5,
+        "probability": 0.9748177935073699,
+        "label": 1,
+        "latency_ms": 0.8709,
+        "non_blocking": true
+      },
+      "disagreement": false,
+      "disagreement_type": "none",
+      "correctness": {
+        "baseline_correct": true,
+        "candidate_correct": true
+      }
+    },
+    {
+      "request_id": "shadow-req-033",
+      "audio_file": "Hindi_AI_000076.wav",
+      "category": "unseen_production_stream",
+      "description": "Held-out production audio (Hindi AI)",
+      "language": "Hindi",
+      "ground_truth": 1,
+      "production": {
+        "model_version": "baseline-logistic-v2",
+        "threshold": 0.5396616505249373,
+        "probability": 0.5054840159366654,
+        "label": 0,
+        "latency_ms": 0.4605,
+        "returned_to_user": true
+      },
+      "shadow": {
+        "model_version": "candidate-gradient-boosting-v1",
+        "threshold": 0.5,
+        "probability": 0.9168711450734619,
+        "label": 1,
+        "latency_ms": 0.2369,
+        "non_blocking": true
+      },
+      "disagreement": true,
+      "disagreement_type": "candidate_ai__baseline_real",
+      "correctness": {
+        "baseline_correct": false,
+        "candidate_correct": true
+      }
+    },
+    {
+      "request_id": "shadow-req-034",
+      "audio_file": "Hindi_AI_000033.wav",
+      "category": "unseen_production_stream",
+      "description": "Held-out production audio (Hindi AI)",
+      "language": "Hindi",
+      "ground_truth": 1,
+      "production": {
+        "model_version": "baseline-logistic-v2",
+        "threshold": 0.5396616505249373,
+        "probability": 0.4432854275562851,
+        "label": 0,
+        "latency_ms": 0.4703,
+        "returned_to_user": true
+      },
+      "shadow": {
+        "model_version": "candidate-gradient-boosting-v1",
+        "threshold": 0.5,
+        "probability": 0.1892329128165159,
+        "label": 0,
+        "latency_ms": 0.2514,
+        "non_blocking": true
+      },
+      "disagreement": false,
+      "disagreement_type": "none",
+      "correctness": {
+        "baseline_correct": false,
+        "candidate_correct": false
+      }
+    },
+    {
+      "request_id": "shadow-req-035",
+      "audio_file": "Hindi_AI_000028.wav",
+      "category": "unseen_production_stream",
+      "description": "Held-out production audio (Hindi AI)",
+      "language": "Hindi",
+      "ground_truth": 1,
+      "production": {
+        "model_version": "baseline-logistic-v2",
+        "threshold": 0.5396616505249373,
+        "probability": 0.30874933484309897,
+        "label": 0,
+        "latency_ms": 0.4486,
+        "returned_to_user": true
+      },
+      "shadow": {
+        "model_version": "candidate-gradient-boosting-v1",
+        "threshold": 0.5,
+        "probability": 0.9520695736170276,
+        "label": 1,
+        "latency_ms": 0.2408,
+        "non_blocking": true
+      },
+      "disagreement": true,
+      "disagreement_type": "candidate_ai__baseline_real",
+      "correctness": {
+        "baseline_correct": false,
+        "candidate_correct": true
+      }
+    },
+    {
+      "request_id": "shadow-req-036",
+      "audio_file": "Hindi_AI_000125.wav",
+      "category": "unseen_production_stream",
+      "description": "Held-out production audio (Hindi AI)",
+      "language": "Hindi",
+      "ground_truth": 1,
+      "production": {
+        "model_version": "baseline-logistic-v2",
+        "threshold": 0.5396616505249373,
+        "probability": 0.5577588850613194,
+        "label": 1,
+        "latency_ms": 0.4493,
+        "returned_to_user": true
+      },
+      "shadow": {
+        "model_version": "candidate-gradient-boosting-v1",
+        "threshold": 0.5,
+        "probability": 0.9413305134698414,
+        "label": 1,
+        "latency_ms": 0.2437,
+        "non_blocking": true
+      },
+      "disagreement": false,
+      "disagreement_type": "none",
+      "correctness": {
+        "baseline_correct": true,
+        "candidate_correct": true
+      }
+    },
+    {
+      "request_id": "shadow-req-037",
+      "audio_file": "Hindi_AI_000063.wav",
+      "category": "unseen_production_stream",
+      "description": "Held-out production audio (Hindi AI)",
+      "language": "Hindi",
+      "ground_truth": 1,
+      "production": {
+        "model_version": "baseline-logistic-v2",
+        "threshold": 0.5396616505249373,
+        "probability": 0.3604413851742417,
+        "label": 0,
+        "latency_ms": 0.4777,
+        "returned_to_user": true
+      },
+      "shadow": {
+        "model_version": "candidate-gradient-boosting-v1",
+        "threshold": 0.5,
+        "probability": 0.8341985453228677,
+        "label": 1,
+        "latency_ms": 0.2504,
+        "non_blocking": true
+      },
+      "disagreement": true,
+      "disagreement_type": "candidate_ai__baseline_real",
+      "correctness": {
+        "baseline_correct": false,
+        "candidate_correct": true
+      }
+    },
+    {
+      "request_id": "shadow-req-038",
+      "audio_file": "Tamil_REAL_000263.wav",
+      "category": "unseen_production_stream",
+      "description": "Held-out production audio (Tamil REAL)",
+      "language": "Tamil",
+      "ground_truth": 0,
+      "production": {
+        "model_version": "baseline-logistic-v2",
+        "threshold": 0.5396616505249373,
+        "probability": 0.3745270407612765,
+        "label": 0,
+        "latency_ms": 1.058,
+        "returned_to_user": true
+      },
+      "shadow": {
+        "model_version": "candidate-gradient-boosting-v1",
+        "threshold": 0.5,
+        "probability": 0.02054909796684094,
+        "label": 0,
+        "latency_ms": 0.2843,
+        "non_blocking": true
+      },
+      "disagreement": false,
+      "disagreement_type": "none",
+      "correctness": {
+        "baseline_correct": true,
+        "candidate_correct": true
+      }
+    },
+    {
+      "request_id": "shadow-req-039",
+      "audio_file": "Tamil_REAL_000248.wav",
+      "category": "unseen_production_stream",
+      "description": "Held-out production audio (Tamil REAL)",
+      "language": "Tamil",
+      "ground_truth": 0,
+      "production": {
+        "model_version": "baseline-logistic-v2",
+        "threshold": 0.5396616505249373,
+        "probability": 0.31550712617423915,
+        "label": 0,
+        "latency_ms": 0.4681,
+        "returned_to_user": true
+      },
+      "shadow": {
+        "model_version": "candidate-gradient-boosting-v1",
+        "threshold": 0.5,
+        "probability": 0.02054909796684094,
+        "label": 0,
+        "latency_ms": 0.2396,
+        "non_blocking": true
+      },
+      "disagreement": false,
+      "disagreement_type": "none",
+      "correctness": {
+        "baseline_correct": true,
+        "candidate_correct": true
+      }
+    },
+    {
+      "request_id": "shadow-req-040",
+      "audio_file": "Tamil_REAL_000272.wav",
+      "category": "unseen_production_stream",
+      "description": "Held-out production audio (Tamil REAL)",
+      "language": "Tamil",
+      "ground_truth": 0,
+      "production": {
+        "model_version": "baseline-logistic-v2",
+        "threshold": 0.5396616505249373,
+        "probability": 0.38860342453935953,
+        "label": 0,
+        "latency_ms": 0.4707,
+        "returned_to_user": true
+      },
+      "shadow": {
+        "model_version": "candidate-gradient-boosting-v1",
+        "threshold": 0.5,
+        "probability": 0.022176183093989266,
+        "label": 0,
+        "latency_ms": 0.245,
+        "non_blocking": true
+      },
+      "disagreement": false,
+      "disagreement_type": "none",
+      "correctness": {
+        "baseline_correct": true,
+        "candidate_correct": true
+      }
+    },
+    {
+      "request_id": "shadow-req-041",
+      "audio_file": "Tamil_REAL_000367.wav",
+      "category": "unseen_production_stream",
+      "description": "Held-out production audio (Tamil REAL)",
+      "language": "Tamil",
+      "ground_truth": 0,
+      "production": {
+        "model_version": "baseline-logistic-v2",
+        "threshold": 0.5396616505249373,
+        "probability": 0.13558108399207136,
+        "label": 0,
+        "latency_ms": 0.4418,
+        "returned_to_user": true
+      },
+      "shadow": {
+        "model_version": "candidate-gradient-boosting-v1",
+        "threshold": 0.5,
+        "probability": 0.061677189368347936,
+        "label": 0,
+        "latency_ms": 0.2398,
+        "non_blocking": true
+      },
+      "disagreement": false,
+      "disagreement_type": "none",
+      "correctness": {
+        "baseline_correct": true,
+        "candidate_correct": true
+      }
+    },
+    {
+      "request_id": "shadow-req-042",
+      "audio_file": "Tamil_REAL_000475.wav",
+      "category": "unseen_production_stream",
+      "description": "Held-out production audio (Tamil REAL)",
+      "language": "Tamil",
+      "ground_truth": 0,
+      "production": {
+        "model_version": "baseline-logistic-v2",
+        "threshold": 0.5396616505249373,
+        "probability": 0.5506524600498756,
+        "label": 1,
+        "latency_ms": 0.4624,
+        "returned_to_user": true
+      },
+      "shadow": {
+        "model_version": "candidate-gradient-boosting-v1",
+        "threshold": 0.5,
+        "probability": 0.05259364527723101,
+        "label": 0,
+        "latency_ms": 0.2516,
+        "non_blocking": true
+      },
+      "disagreement": true,
+      "disagreement_type": "candidate_real__baseline_ai",
+      "correctness": {
+        "baseline_correct": false,
+        "candidate_correct": true
+      }
+    },
+    {
+      "request_id": "shadow-req-043",
+      "audio_file": "Tamil_REAL_000491.wav",
+      "category": "unseen_production_stream",
+      "description": "Held-out production audio (Tamil REAL)",
+      "language": "Tamil",
+      "ground_truth": 0,
+      "production": {
+        "model_version": "baseline-logistic-v2",
+        "threshold": 0.5396616505249373,
+        "probability": 0.28101127458289765,
+        "label": 0,
+        "latency_ms": 0.4957,
+        "returned_to_user": true
+      },
+      "shadow": {
+        "model_version": "candidate-gradient-boosting-v1",
+        "threshold": 0.5,
+        "probability": 0.015420499872081031,
+        "label": 0,
+        "latency_ms": 0.2649,
+        "non_blocking": true
+      },
+      "disagreement": false,
+      "disagreement_type": "none",
+      "correctness": {
+        "baseline_correct": true,
+        "candidate_correct": true
+      }
+    },
+    {
+      "request_id": "shadow-req-044",
+      "audio_file": "Tamil_REAL_000040.wav",
+      "category": "unseen_production_stream",
+      "description": "Held-out production audio (Tamil REAL)",
+      "language": "Tamil",
+      "ground_truth": 0,
+      "production": {
+        "model_version": "baseline-logistic-v2",
+        "threshold": 0.5396616505249373,
+        "probability": 0.3467870062092232,
+        "label": 0,
+        "latency_ms": 0.4701,
+        "returned_to_user": true
+      },
+      "shadow": {
+        "model_version": "candidate-gradient-boosting-v1",
+        "threshold": 0.5,
+        "probability": 0.02054909796684094,
+        "label": 0,
+        "latency_ms": 0.2664,
+        "non_blocking": true
+      },
+      "disagreement": false,
+      "disagreement_type": "none",
+      "correctness": {
+        "baseline_correct": true,
+        "candidate_correct": true
+      }
+    },
+    {
+      "request_id": "shadow-req-045",
+      "audio_file": "Tamil_REAL_000056.wav",
+      "category": "unseen_production_stream",
+      "description": "Held-out production audio (Tamil REAL)",
+      "language": "Tamil",
+      "ground_truth": 0,
+      "production": {
+        "model_version": "baseline-logistic-v2",
+        "threshold": 0.5396616505249373,
+        "probability": 0.32152406614450063,
+        "label": 0,
+        "latency_ms": 0.4999,
+        "returned_to_user": true
+      },
+      "shadow": {
+        "model_version": "candidate-gradient-boosting-v1",
+        "threshold": 0.5,
+        "probability": 0.02054909796684094,
+        "label": 0,
+        "latency_ms": 0.2557,
+        "non_blocking": true
+      },
+      "disagreement": false,
+      "disagreement_type": "none",
+      "correctness": {
+        "baseline_correct": true,
+        "candidate_correct": true
+      }
+    },
+    {
+      "request_id": "shadow-req-046",
+      "audio_file": "Tamil_AI_000167.wav",
+      "category": "unseen_production_stream",
+      "description": "Held-out production audio (Tamil AI)",
+      "language": "Tamil",
+      "ground_truth": 1,
+      "production": {
+        "model_version": "baseline-logistic-v2",
+        "threshold": 0.5396616505249373,
+        "probability": 0.7041137616177631,
+        "label": 1,
+        "latency_ms": 0.4579,
+        "returned_to_user": true
+      },
+      "shadow": {
+        "model_version": "candidate-gradient-boosting-v1",
+        "threshold": 0.5,
+        "probability": 0.985359347213569,
+        "label": 1,
+        "latency_ms": 0.3668,
+        "non_blocking": true
+      },
+      "disagreement": false,
+      "disagreement_type": "none",
+      "correctness": {
+        "baseline_correct": true,
+        "candidate_correct": true
+      }
+    },
+    {
+      "request_id": "shadow-req-047",
+      "audio_file": "Tamil_AI_000314.wav",
+      "category": "unseen_production_stream",
+      "description": "Held-out production audio (Tamil AI)",
+      "language": "Tamil",
+      "ground_truth": 1,
+      "production": {
+        "model_version": "baseline-logistic-v2",
+        "threshold": 0.5396616505249373,
+        "probability": 0.6036334182487951,
+        "label": 1,
+        "latency_ms": 0.4548,
+        "returned_to_user": true
+      },
+      "shadow": {
+        "model_version": "candidate-gradient-boosting-v1",
+        "threshold": 0.5,
+        "probability": 0.9717075439297072,
+        "label": 1,
+        "latency_ms": 0.2473,
+        "non_blocking": true
+      },
+      "disagreement": false,
+      "disagreement_type": "none",
+      "correctness": {
+        "baseline_correct": true,
+        "candidate_correct": true
+      }
+    },
+    {
+      "request_id": "shadow-req-048",
+      "audio_file": "Tamil_AI_000345.wav",
+      "category": "unseen_production_stream",
+      "description": "Held-out production audio (Tamil AI)",
+      "language": "Tamil",
+      "ground_truth": 1,
+      "production": {
+        "model_version": "baseline-logistic-v2",
+        "threshold": 0.5396616505249373,
+        "probability": 0.9785932155338937,
+        "label": 1,
+        "latency_ms": 0.4527,
+        "returned_to_user": true
+      },
+      "shadow": {
+        "model_version": "candidate-gradient-boosting-v1",
+        "threshold": 0.5,
+        "probability": 0.9914579553095747,
+        "label": 1,
+        "latency_ms": 0.2268,
+        "non_blocking": true
+      },
+      "disagreement": false,
+      "disagreement_type": "none",
+      "correctness": {
+        "baseline_correct": true,
+        "candidate_correct": true
+      }
+    },
+    {
+      "request_id": "shadow-req-049",
+      "audio_file": "Tamil_AI_000249.wav",
+      "category": "unseen_production_stream",
+      "description": "Held-out production audio (Tamil AI)",
+      "language": "Tamil",
+      "ground_truth": 1,
+      "production": {
+        "model_version": "baseline-logistic-v2",
+        "threshold": 0.5396616505249373,
+        "probability": 0.988364208779039,
+        "label": 1,
+        "latency_ms": 0.5002,
+        "returned_to_user": true
+      },
+      "shadow": {
+        "model_version": "candidate-gradient-boosting-v1",
+        "threshold": 0.5,
+        "probability": 0.9924608435486506,
+        "label": 1,
+        "latency_ms": 0.2554,
+        "non_blocking": true
+      },
+      "disagreement": false,
+      "disagreement_type": "none",
+      "correctness": {
+        "baseline_correct": true,
+        "candidate_correct": true
+      }
+    },
+    {
+      "request_id": "shadow-req-050",
+      "audio_file": "Tamil_AI_000468.wav",
+      "category": "unseen_production_stream",
+      "description": "Held-out production audio (Tamil AI)",
+      "language": "Tamil",
+      "ground_truth": 1,
+      "production": {
+        "model_version": "baseline-logistic-v2",
+        "threshold": 0.5396616505249373,
+        "probability": 0.6786745816368479,
+        "label": 1,
+        "latency_ms": 0.4286,
+        "returned_to_user": true
+      },
+      "shadow": {
+        "model_version": "candidate-gradient-boosting-v1",
+        "threshold": 0.5,
+        "probability": 0.9707771429749746,
+        "label": 1,
+        "latency_ms": 0.6036,
+        "non_blocking": true
+      },
+      "disagreement": false,
+      "disagreement_type": "none",
+      "correctness": {
+        "baseline_correct": true,
+        "candidate_correct": true
+      }
+    },
+    {
+      "request_id": "shadow-req-051",
+      "audio_file": "Tamil_AI_000430.wav",
+      "category": "unseen_production_stream",
+      "description": "Held-out production audio (Tamil AI)",
+      "language": "Tamil",
+      "ground_truth": 1,
+      "production": {
+        "model_version": "baseline-logistic-v2",
+        "threshold": 0.5396616505249373,
+        "probability": 0.7152872774877247,
+        "label": 1,
+        "latency_ms": 0.4758,
+        "returned_to_user": true
+      },
+      "shadow": {
+        "model_version": "candidate-gradient-boosting-v1",
+        "threshold": 0.5,
+        "probability": 0.9702865511658731,
+        "label": 1,
+        "latency_ms": 0.2488,
+        "non_blocking": true
+      },
+      "disagreement": false,
+      "disagreement_type": "none",
+      "correctness": {
+        "baseline_correct": true,
+        "candidate_correct": true
+      }
+    },
+    {
+      "request_id": "shadow-req-052",
+      "audio_file": "Tamil_AI_000376.wav",
+      "category": "unseen_production_stream",
+      "description": "Held-out production audio (Tamil AI)",
+      "language": "Tamil",
+      "ground_truth": 1,
+      "production": {
+        "model_version": "baseline-logistic-v2",
+        "threshold": 0.5396616505249373,
+        "probability": 0.8833150915187333,
+        "label": 1,
+        "latency_ms": 1.1512,
+        "returned_to_user": true
+      },
+      "shadow": {
+        "model_version": "candidate-gradient-boosting-v1",
+        "threshold": 0.5,
+        "probability": 0.9865165092156092,
+        "label": 1,
+        "latency_ms": 0.4005,
+        "non_blocking": true
+      },
+      "disagreement": false,
+      "disagreement_type": "none",
+      "correctness": {
+        "baseline_correct": true,
+        "candidate_correct": true
+      }
+    }
+  ]
+}

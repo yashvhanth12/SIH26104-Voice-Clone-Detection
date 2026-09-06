@@ -1,0 +1,138 @@
+{
+  "meta": {
+    "date": "2026-09-06T20:57:48",
+    "baseline_model": "baseline-v2.joblib",
+    "candidate_model": "candidate-gradient-boosting-v1.joblib",
+    "candidate_threshold": 0.5,
+    "baseline_threshold": 0.5396616505249373
+  },
+  "health_check": {
+    "status": "ok",
+    "model_configured": true,
+    "model_loaded": true,
+    "model_version": "baseline-logistic-v2",
+    "cpu_only": true
+  },
+  "predict_tests": [
+    {
+      "chunk_id": "sine-3s-English",
+      "language": "English",
+      "baseline_prob": 0.24754551136908376,
+      "baseline_label": 0,
+      "baseline_latency_ms": 42.09,
+      "model_version": "baseline-logistic-v2",
+      "features_version": "summary-v2",
+      "quality_flag": "model"
+    },
+    {
+      "chunk_id": "human-sim-Hindi",
+      "language": "Hindi",
+      "baseline_prob": 0.3971240313354515,
+      "baseline_label": 0,
+      "baseline_latency_ms": 66.763,
+      "model_version": "baseline-logistic-v2",
+      "features_version": "summary-v2",
+      "quality_flag": "model"
+    },
+    {
+      "chunk_id": "short-sine-Tamil",
+      "language": "Tamil",
+      "baseline_prob": 0.24754551136908376,
+      "baseline_label": 0,
+      "baseline_latency_ms": 59.945,
+      "model_version": "baseline-logistic-v2",
+      "features_version": "summary-v2",
+      "quality_flag": "model"
+    },
+    {
+      "chunk_id": "chunk-English-2",
+      "language": "English",
+      "baseline_prob": 0.24754551136908376,
+      "baseline_label": 0,
+      "baseline_latency_ms": 47.053,
+      "model_version": "baseline-logistic-v2",
+      "features_version": "summary-v2",
+      "quality_flag": "model"
+    },
+    {
+      "chunk_id": "chunk-Hindi-2",
+      "language": "Hindi",
+      "baseline_prob": 0.3971240313354515,
+      "baseline_label": 0,
+      "baseline_latency_ms": 34.551,
+      "model_version": "baseline-logistic-v2",
+      "features_version": "summary-v2",
+      "quality_flag": "model"
+    }
+  ],
+  "external_ai_tests": [
+    {
+      "file": "VALLE/1089-134686-0008.valle_.wav",
+      "language": "English",
+      "baseline_prob": 0.07565563942461563,
+      "baseline_label": 0,
+      "ground_truth_label": 1,
+      "baseline_correct": false,
+      "latency_ms": 37.596
+    },
+    {
+      "file": "VoiceBox/0.wav",
+      "language": "English",
+      "baseline_prob": 0.453998133704774,
+      "baseline_label": 0,
+      "ground_truth_label": 1,
+      "baseline_correct": false,
+      "latency_ms": 29.291
+    },
+    {
+      "file": "xTTS/1963_0.wav",
+      "language": "English",
+      "baseline_prob": 0.00040838456047072,
+      "baseline_label": 0,
+      "ground_truth_label": 1,
+      "baseline_correct": false,
+      "latency_ms": 212.799
+    },
+    {
+      "file": "OpenAI/alloy_0.wav",
+      "language": "English",
+      "baseline_prob": 0.22875772637786507,
+      "baseline_label": 0,
+      "ground_truth_label": 1,
+      "baseline_correct": false,
+      "latency_ms": 31.761
+    },
+    {
+      "file": "OpenAI/alloy_13.wav",
+      "language": "English",
+      "baseline_prob": 0.22560766583971315,
+      "baseline_label": 0,
+      "ground_truth_label": 1,
+      "baseline_correct": false,
+      "latency_ms": 29.709
+    }
+  ],
+  "shadow_log_verification": {
+    "log_path": "D:\\SIH_AIML\\M1_dataset\\m2_shadow_log.jsonl",
+    "total_records": 10,
+    "agree_count": 7,
+    "disagree_count": 3,
+    "error_count": 0,
+    "candidate_latency_ms": {
+      "mean": 9.086,
+      "min": 5.269,
+      "max": 21.578
+    }
+  },
+  "summary": {
+    "health_ok": true,
+    "predict_requests_ok": 5,
+    "external_ai_requests_ok": 5,
+    "baseline_unmodified": true,
+    "production_response_impacted": false,
+    "shadow_log_written": true,
+    "baseline_latency_ms_mean": 50.08,
+    "streaming_3s_verified": true,
+    "api_contract_unchanged": true
+  }
+}

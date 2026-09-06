@@ -1,0 +1,58 @@
+{
+  "status": "blocked_missing_labels",
+  "dataset_name": "ASVspoof 2021 DF",
+  "evaluation_mode": "OOD_only",
+  "archive_exists": true,
+  "archive_path": "D:\\SIH_AIML\\ASVspoof2021_DF_eval_part00.tar.gz",
+  "extracted_dir_exists": true,
+  "extracted_dir_path": "D:\\SIH_AIML\\ASVspoof2021_DF_eval",
+  "audio_files_exist": true,
+  "total_audio_files": 152955,
+  "trial_list_file_exists": true,
+  "trial_list_path": "D:\\SIH_AIML\\ASVspoof2021_DF_eval\\ASVspoof2021.DF.cm.eval.trl.txt",
+  "official_label_key_files_exist": false,
+  "missing_required_files": [
+    "The local ASVspoof 2021 DF archive contains audio files and a trial list, but it does not include the official ground-truth label/key mapping for bona fide vs spoof samples.",
+    "No ASVspoof challenge label file, key file, or metadata bundle with per-sample REAL/AI truth is present in the extracted workspace copy.",
+    "The trial list file is not a label file; it is only an evaluation ID list."
+  ],
+  "required_files_for_valid_metrics": [
+    "Official ASVspoof 2021 DF ground-truth key or label mapping for each sample ID",
+    "Attack/system metadata if the evaluation requires per-category reporting",
+    "A challenge-provided mapping that unambiguously pairs each audio file with the REAL/AI label"
+  ],
+  "metrics_not_computable_without_labels": [
+    "total_samples",
+    "REAL_count",
+    "AI_count",
+    "accuracy",
+    "precision",
+    "recall",
+    "F1",
+    "ROC_AUC",
+    "balanced_accuracy",
+    "FPR",
+    "FNR",
+    "confusion_matrix",
+    "probability_distribution_by_truth_label",
+    "per_attack_or_system_metrics"
+  ],
+  "model": {
+    "name": "baseline-v2",
+    "artifact_path": "D:\\SIH_AIML\\ml-service\\model_artifacts\\baseline-v2.joblib",
+    "threshold": 0.5396616505249373,
+    "frozen": true,
+    "preprocessing_version": "summary-v2"
+  },
+  "production_constraints_respected": {
+    "no_retraining": true,
+    "no_threshold_change": true,
+    "no_validation_change": true,
+    "no_manifest_change": true,
+    "no_preprocessing_change": true,
+    "no_asvspoof_mixing": true,
+    "no_invented_labels": true
+  },
+  "evaluation_performed": false,
+  "reason": "The required ASVspoof ground-truth label/key mapping is missing; the current archive is insufficient for a valid OOD benchmark."
+}

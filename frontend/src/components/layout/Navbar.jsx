@@ -5,7 +5,7 @@ import { checkBackendHealth } from '../../services/api'
 
 export default function Navbar() {
   const [timeString, setTimeString] = useState('')
-  const [health, setHealth] = useState({ status: 'checking', database: '?', model: 'checking' })
+  const [health, setHealth] = useState({ status: 'checking', database: '?', model: 'checking', evaluation: null })
 
   useEffect(() => {
     const updateTime = () => {
@@ -29,10 +29,11 @@ export default function Navbar() {
             status: data.status === 'ok' ? 'online' : 'warning',
             database: data.database || 'unknown',
             model: ml.model_version || ml.status || 'unknown',
+            evaluation: ml.evaluation || null,
           })
         }
       } catch (_) {
-        if (!cancelled) setHealth({ status: 'offline', database: 'offline', model: 'offline' })
+        if (!cancelled) setHealth({ status: 'offline', database: 'offline', model: 'offline', evaluation: null })
       }
     }
     refresh()
@@ -60,6 +61,17 @@ export default function Navbar() {
           <span className="text-cyan-400 font-semibold">{health.database}</span>
           <span className="text-slate-600">•</span>
           <span className="text-slate-400 truncate max-w-[260px]">ML {health.model}</span>
+          {typeof health.evaluation?.accuracy === 'number' && (
+            <>
+              <span className="text-slate-600">•</span>
+              <span
+                className="text-slate-400"
+                title={`${health.evaluation.dataset}, ${health.evaluation.samples.toLocaleString()} samples, threshold ${health.evaluation.threshold}`}
+              >
+                Eval accuracy {(health.evaluation.accuracy * 100).toFixed(2)}% · balanced {(health.evaluation.balanced_accuracy * 100).toFixed(2)}%
+              </span>
+            </>
+          )}
         </div>
       </div>
 

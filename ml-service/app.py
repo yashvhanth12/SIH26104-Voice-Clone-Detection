@@ -17,6 +17,13 @@ FEATURES_VERSION = "compact-acoustic-30-v1"
 REPO_ROOT = Path(__file__).resolve().parents[1]
 MODEL_PATH = Path(os.getenv("MODEL_PATH", str(REPO_ROOT / "models" / "voice_authenticity_balanced.joblib"))).resolve()
 THRESHOLD = float(os.getenv("MODEL_THRESHOLD", "0.45"))
+MODEL_EVALUATION = {
+    "dataset": "ASVspoof 2021 DF Part00 (out-of-domain)",
+    "samples": 152955,
+    "threshold": 0.45,
+    "accuracy": 0.9365695792880259,
+    "balanced_accuracy": 0.6820962837223,
+}
 
 app = FastAPI(title="SIH26104 Voice Authenticity ML Service", version="1.0.0")
 _artifact = None
@@ -132,7 +139,8 @@ def health():
         artifact, _ = load_model()
         return {"status":"ok","model_configured":True,"model_loaded":True,"model_version":MODEL_VERSION,
                 "feature_count":int(artifact.get("feature_count",30)),"threshold":THRESHOLD,
-                "features_version":FEATURES_VERSION,"cpu_only":True}
+                "features_version":FEATURES_VERSION,"cpu_only":True,
+                "evaluation":MODEL_EVALUATION}
     except Exception:
         return {"status":"error","model_configured":MODEL_PATH.is_file(),"model_loaded":False,
                 "model_version":MODEL_VERSION,"error":_model_error}

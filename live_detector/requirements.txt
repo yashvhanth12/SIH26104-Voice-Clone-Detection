@@ -1,0 +1,11 @@
+numpy<2
+scipy
+librosa>=0.10
+soundfile
+scikit-learn
+xgboost
+joblib
+edge-tts
+datasets>=2.20,<4
+fastapi
+uvicorn[standard]

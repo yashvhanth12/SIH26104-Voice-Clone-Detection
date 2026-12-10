@@ -11,7 +11,7 @@ from xgboost import XGBClassifier
 from features import features,windows,SR
 ROOT=pathlib.Path(__file__).resolve().parent
 def main():
-    rows=list(csv.DictReader((ROOT/'data/manifest.csv').open(encoding='utf8')))
+    rows=list(csv.DictReader((ROOT/'data_v2/manifest.csv').open(encoding='utf8')))
     # Group connected speakers and paired text IDs to prevent cross-split leakage.
     parent={}
     def find(x):
@@ -27,7 +27,7 @@ def main():
     def load(indices):
         X=[];Y=[]
         for i in indices:
-            r=rows[i];y,_=librosa.load(ROOT/'data'/r['file'],sr=SR,mono=True)
+            r=rows[i];y,_=librosa.load(ROOT/'data_v2'/r['file'],sr=SR,mono=True)
             for w in windows(y):
                 X.append(features(w));Y.append(int(r['label']))
         if len(set(Y))!=2: raise ValueError('Each split needs both classes and usable four-second speech.')

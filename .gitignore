@@ -31,3 +31,24 @@ ml-service/model_artifacts/baseline-v1.joblib
 node_modules/
 dist/
 ASVspoof2021_DF_eval/
+
+# AetherVoice local-only data, weights and environments
+.venv*/
+live_detector/data*/
+live_detector/prepared_dataset/
+live_detector/references/
+live_detector/vendor/
+live_detector/*cache*/
+live_detector/augmentation_preview/
+live_detector/*.joblib
+live_detector/*.pt
+live_detector/*.pth
+live_detector/*.npz
+live_detector/*.csv
+live_detector/*metrics*.json
+*.onnx
+*.safetensors
+*.m4a
+*.ogg
+*.aac
+*.opus

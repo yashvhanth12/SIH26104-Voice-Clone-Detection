@@ -16,20 +16,24 @@ def main():
     p.add_argument("--config",default=None)
     p.add_argument("--revision",required=True)
     p.add_argument("--label-column",default="label")
-    p.add_argument("--real",required=True)
-    p.add_argument("--fake",required=True)
+    p.add_argument("--real")
+    p.add_argument("--fake")
     p.add_argument("--count",type=int,default=20000)
     p.add_argument("--batch",type=int,default=16)
     p.add_argument("--inspect",action="store_true")
     a=p.parse_args()
-    if a.real==a.fake or a.count<2 or a.batch<2: p.error("Invalid arguments")
+    if not a.inspect and (a.real is None or a.fake is None or a.real==a.fake or a.count<2 or a.count%2 or a.batch<2 or a.batch%2): p.error("Invalid arguments")
     ds=load_dataset(a.dataset,a.config,split="train",streaming=True,revision=a.revision)
     print("Schema:",ds.features,flush=True)
-    ds=ds.cast_column("audio",Audio(decode=False))
     if a.inspect:
         for r in ds.take(5):
             print({k:v for k,v in r.items() if k!="audio"})
         return
+    if ds.features is not None and ("audio" not in ds.features or a.label_column not in ds.features):
+        p.error("Dataset must expose audio and label columns; protocol-only datasets cannot be trained directly")
+    ds=ds.cast_column("audio",Audio(decode=False))
+    torch.manual_seed(42)
+    torch.set_num_threads(4)
     device="cuda" if torch.cuda.is_available() else "cpu"
     net=Net().to(device)
     opt=torch.optim.AdamW(net.parameters(),lr=0.0003)
@@ -39,7 +43,9 @@ def main():
     target=a.count//2
     step=0
     half=a.batch//2
-    out=Path("cnn_stream_candidate.pt")
+    out=Path(__file__).resolve().parent / "cnn_stream_candidate.pt"
+    if out.exists(): p.error("Candidate exists; rename it before starting a new run")
+    print("Device:",device,flush=True)
     def train(n):
         nonlocal step
         items=queues[0][:n]+queues[1][:n]
@@ -87,5 +93,7 @@ def main():
     if not step: raise RuntimeError("No balanced batches")
     save()
     print("Candidate saved; independent validation required.",counts,flush=True)
+    if min(counts)<target:
+        raise RuntimeError("Stream exhausted before requested balanced target; checkpoint is partial")
 if __name__=="__main__":
     main()
